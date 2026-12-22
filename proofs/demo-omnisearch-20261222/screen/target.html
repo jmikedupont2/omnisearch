@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OmniSearch — tiles, websites, SPARQL</title>
+<style>
+:root{--bg:#0b0f14;--panel:#131a22;--border:#253241;--text:#d7e0ea;--muted:#8b9aab;--accent:#58a6ff;--good:#3fb950;--warn:#d29922}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+main{max-width:1080px;margin:0 auto;padding:20px}
+h1{margin:0 0 4px;font-size:1.25rem}
+.sub{color:var(--muted);font-size:.8rem;margin-bottom:16px}
+form{display:flex;gap:8px;flex-wrap:wrap;background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:12px;margin-bottom:16px}
+input[type=search],input[type=text]{flex:1 1 280px;min-width:200px;background:#0d131a;color:var(--text);border:1px solid var(--border);border-radius:5px;padding:8px;font:inherit}
+button{background:var(--accent);color:#06101c;border:0;border-radius:5px;padding:8px 16px;font:inherit;font-weight:700;cursor:pointer}
+button:disabled{opacity:.5}
+.meta{color:var(--muted);font-size:.78rem;margin:8px 0}
+.plan{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:10px 12px;margin-bottom:14px;font-size:.78rem;overflow:auto}
+.plan code{color:var(--accent);word-break:break-all}
+details summary{cursor:pointer;color:var(--accent)}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:10px 12px;margin:8px 0}
+.card h3{margin:0 0 5px;font-size:.9rem}
+.card h3 a{color:var(--accent);text-decoration:none}
+.card p{margin:4px 0;color:var(--muted);font-size:.8rem;line-height:1.35}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.tag{font-size:.7rem;border:1px solid var(--border);border-radius:999px;padding:2px 7px;color:var(--muted)}
+.tag.api{color:var(--good);border-color:#1f5c32}
+.tag.html{color:var(--warn);border-color:#6c5218}
+.tag.sparql{color:#b392f0;border-color:#5b3d8a}
+.err{color:#f85149;font-size:.78rem;white-space:pre-wrap}
+</style></head>
+<body><main>
+<h1>🔎 OmniSearch</h1>
+<div class="sub">Queries each tile/website's <code>/api/search</code> when implemented; otherwise renders and searches its HTML pages. Every result carries the committed cost plan it was executed under. The planner also runs a SPARQL step against <code>127.0.0.1:8088</code>.</div>
+<form id="f">
+  <input id="q" type="search" placeholder="search every tile and website…" autofocus>
+  <input id="source" type="text" placeholder="optional source filter (comma-separated mount names)">
+  <button id="go" type="submit">Search</button>
+</form>
+<div class="meta" id="status">ready</div>
+<div id="plan"></div>
+<div id="errors" class="err"></div>
+<div id="results"></div>
+<script>
+const bp = "\"/pastebin\"";
+const f = document.getElementById('f');
+const go = document.getElementById('go');
+const out = document.getElementById('results');
+const planEl = document.getElementById('plan');
+const statusEl = document.getElementById('status');
+const errorsEl = document.getElementById('errors');
+function esc(v){return String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function renderPlan(p){
+  if(!p){planEl.innerHTML='';return;}
+  const steps = (p.steps||[]).map(s => `<tr><td>${esc(s.id)}</td><td>${esc(s.kind)}</td><td>${esc(s.status)}</td><td>${esc(s.estimated_cost)}</td><td>${esc(s.actual_ms ?? '')}</td></tr>`).join('');
+  planEl.innerHTML = `<div class="plan">
+    <div>committed plan <strong>${esc(p.plan_id)}</strong> · commitment <code>${esc(p.commitment)}</code> · cost <strong>${esc(p.total_estimated_cost)}</strong> · sources ${esc(p.sources?.length ?? 0)} · executed ${esc(p.executed)}</div>
+    <details><summary>steps (${p.steps?.length ?? 0})</summary>
+      <table style="width:100%;border-collapse:collapse;margin-top:6px"><thead><tr><th align="left">step</th><th align="left">kind</th><th align="left">status</th><th align="left">est</th><th align="left">ms</th></tr></thead><tbody>${steps}</tbody></table>
+    </details>
+    <div><a style="color:var(--accent)" href="${bp}/api/omnisearch/plan/${encodeURIComponent(p.plan_id)}">GET committed plan JSON</a></div>
+  </div>`;
+}
+f.onsubmit = async (ev) => {
+  ev.preventDefault();
+  const q = document.getElementById('q').value.trim();
+  if(!q) return;
+  go.disabled = true;
+  statusEl.textContent = 'planning and executing…';
+  errorsEl.textContent = '';
+  out.innerHTML = '';
+  try {
+    const source = document.getElementById('source').value.trim();
+    let url = bp + '/api/omnisearch?q=' + encodeURIComponent(q);
+    if(source) url += '&source=' + encodeURIComponent(source);
+    const res = await fetch(url);
+    const data = await res.json();
+    if(!res.ok || !data.ok) throw new Error(data.error || ('HTTP ' + res.status));
+    statusEl.textContent = `${data.total} results · ${data.sources_api} api · ${data.sources_html_fallback} html fallback · ${data.sources_total} sources · ${data.plan?.actual_ms ?? 0} ms · SPARQL ${data.sparql?.error ? 'failed' : 'ok'}`;
+    renderPlan(data.plan);
+    if(data.plan?.source_errors?.length) errorsEl.textContent = data.plan.source_errors.slice(0,8).join('\\n');
+    out.innerHTML = data.results.map(r => {
+      const mode = esc(r.mode || '');
+      const cp = r.cost_plan || {};
+      const href = r.url ? (r.url.startsWith('/') ? bp + r.url : r.url) : '';
+      const title = href ? `<a href="${esc(href)}">${esc(r.title)}</a>` : esc(r.title);
+      return `<div class="card"><h3>${title}</h3><p>${esc(r.preview || '')}</p><div class="tags"><span class="tag">${esc(r.source)}</span><span class="tag ${mode}">${mode}</span><span class="tag">plan ${esc(cp.plan_id)}</span><span class="tag">cost ${esc(cp.estimated_cost)}</span><span class="tag">${esc(cp.actual_ms)} ms</span></div></div>`;
+    }).join('');
+  } catch (e) {
+    statusEl.textContent = 'error'; errorsEl.textContent = String(e);
+  } finally { go.disabled = false; }
+};
+</script>
+</main></body></html>

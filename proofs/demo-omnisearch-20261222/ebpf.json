@@ -1,0 +1,16 @@
+{
+  "pid": 2179341,
+  "object": "/home/mdupont/.local/lib/bpf/zkperf_regs.bpf.o",
+  "program_name": "on_kprobe",
+  "program_id": 350778,
+  "program_type": "kprobe",
+  "attached_functions": "do_nanosleep,do_epoll_wait,__x64_sys_epoll_wait,__x64_sys_epoll_pwait,__x64_sys_nanosleep,__x64_sys_clock_nanosleep,do_poll,do_poll.constprop.0,__x64_sys_poll",
+  "links_attached": 9,
+  "sample_count": 54,
+  "timed_out": true,
+  "target_alive_at_end": true,
+  "started_epoch": 1797955104.588,
+  "finished_epoch": 1797955109.593,
+  "duration_ms": 5005,
+  "loaded": true
+}

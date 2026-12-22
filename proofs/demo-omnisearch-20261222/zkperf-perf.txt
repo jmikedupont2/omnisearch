@@ -1,0 +1,18 @@
+# started on Tue Dec 22 10:58:24 2026
+
+
+ Performance counter stats for process id '2179341':
+
+         6,294,078      cpu_atom/cycles/                                                        (35.45%)
+         7,976,050      cpu_core/cycles/                                                        (64.55%)
+         2,710,147      cpu_atom/instructions/           #    0.43  insn per cycle              (35.45%)
+         4,176,316      cpu_core/instructions/           #    0.52  insn per cycle              (64.55%)
+                26      context-switches                                                      
+                15      page-faults                                                           
+           475,076      cpu_atom/branches/                                                      (35.45%)
+           715,968      cpu_core/branches/                                                      (64.55%)
+            31,852      cpu_atom/branch-misses/          #    6.70% of all branches             (35.45%)
+            29,093      cpu_core/branch-misses/          #    4.06% of all branches             (64.55%)
+
+       5.978276850 seconds time elapsed
+

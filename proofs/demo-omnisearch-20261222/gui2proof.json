@@ -1,0 +1,1809 @@
+{
+  "gui2proof_url": "http://127.0.0.1:8404",
+  "capture_url": "http://127.0.0.1:8412",
+  "collected_at": "2026-12-22T15:58:30Z",
+  "health": {
+    "ok": true,
+    "status": 200,
+    "json": {
+      "canonical": "rust gui2proof-tile",
+      "golive_base": "http://127.0.0.1:3349",
+      "golive_ok": true,
+      "merged": true,
+      "node_repo": "/mnt/data1/time-2026/05-may/07/arb-gui2proof",
+      "status": "up",
+      "targets": [
+        "golive",
+        "tile2proof",
+        "pastebin",
+        "command",
+        "webindex",
+        "panels",
+        "import-accounts",
+        "sweep",
+        "observability-capture"
+      ],
+      "tile": "gui2proof",
+      "version": "0.1.0"
+    },
+    "url": "http://127.0.0.1:8404/api/health"
+  },
+  "targets": {
+    "ok": true,
+    "status": 200,
+    "json": {
+      "canonical": "rust gui2proof-tile (:8404, fast-gui2proof-tile.service)",
+      "node_repo": "/mnt/data1/time-2026/05-may/07/arb-gui2proof",
+      "targets": [
+        {
+          "kind": "native",
+          "name": "golive",
+          "script": null,
+          "summary": "GoLive launch-dialog proof: credentials never reach the browser, mutations gated fail-closed, loopback only"
+        },
+        {
+          "kind": "native",
+          "name": "tile2proof",
+          "script": null,
+          "summary": "full tile telemetry: registry entry, sampled TTFB/total timings + status/headers/body-hash per surface (plugin and mount), standalone actions, in-browser card geometry, navigation/resource timings, console errors"
+        },
+        {
+          "kind": "native",
+          "name": "pastebin",
+          "script": null,
+          "summary": "pastebin tiles+posts proof: posts serve, declared tiles render as interactive cards (Copy log / Report bug per card), every owl:imports resolves, reply chains intact"
+        },
+        {
+          "kind": "delegated",
+          "name": "command",
+          "script": "scripts/gui2proof-command.ts",
+          "summary": "go-live COMMAND console proof: every rendered number/name/status recoverable from a live deck API"
+        },
+        {
+          "kind": "delegated",
+          "name": "webindex",
+          "script": "scripts/gui2proof-webindex.ts",
+          "summary": "root webdir index proof: every same-origin link resolves, static-pages section matches disk exactly"
+        },
+        {
+          "kind": "delegated",
+          "name": "panels",
+          "script": "scripts/gui2proof-panels.ts",
+          "summary": "planner step-debugger + eval panels proof: panels show only what APIs say, allowlist enforced"
+        },
+        {
+          "kind": "delegated",
+          "name": "import-accounts",
+          "script": "scripts/gui2proof-import-accounts.ts",
+          "summary": "client-local import-accounts proof: pasted credentials stay in the browser, never reach the worker"
+        },
+        {
+          "kind": "delegated-pipeline",
+          "name": "sweep",
+          "script": "scripts/run-proof-pipeline.mjs",
+          "summary": "full pipeline sweep: capture -> Lean 4 proofs compile -> ChoirUnion.ReplayWitness + Receipt"
+        },
+        {
+          "kind": "native",
+          "name": "observability-capture",
+          "script": null,
+          "summary": "deep proof: instrumented 3-link daisy-chain capture (strace+eBPF+zkperf+telemetry+MITM) stored in shmem and verified by SPARQL query2proof write-back"
+        }
+      ]
+    },
+    "url": "http://127.0.0.1:8404/api/targets"
+  },
+  "status": {
+    "ok": true,
+    "status": 200,
+    "json": {
+      "capture_url": "http://127.0.0.1:8412",
+      "last_native_report": {
+        "base": "http://127.0.0.1:3349",
+        "credential_names": [
+          "twitterstorm",
+          "twitterstorm-butterfly",
+          "twitterstorm-gentle-rice-2297"
+        ],
+        "generated_at": "2027-01-01T04:27:01Z",
+        "generator": "gui2proof-tile",
+        "guard": {
+          "all_passed": true,
+          "checks": [
+            {
+              "evidence": "ok=true port=3349",
+              "id": "health_public_liveness",
+              "verdict": "pass",
+              "what": "GET /health answers a liveness probe"
+            },
+            {
+              "evidence": "31143 bytes, launch dialog markup",
+              "id": "gui_served",
+              "verdict": "pass",
+              "what": "GET / serves the launch dialog"
+            },
+            {
+              "evidence": "scanned 3 endpoints, 0 occurrences",
+              "id": "no_credential_token_in_api",
+              "verdict": "pass",
+              "what": "the real Cloudflare api token is absent from every JSON API"
+            },
+            {
+              "evidence": "3 credential(s), fields: accountId,hasToken,name,updated",
+              "id": "credentials_api_names_only",
+              "verdict": "pass",
+              "what": "GET /api/credentials returns names, not secret material"
+            },
+            {
+              "evidence": "credential name(s) rendered in DOM",
+              "id": "gui_hydrates_credential_rows",
+              "verdict": "pass",
+              "what": "the page actually renders the credential list"
+            },
+            {
+              "evidence": "34908 bytes of DOM scanned",
+              "id": "no_credential_token_in_hydrated_dom",
+              "verdict": "pass",
+              "what": "the real token is absent from the hydrated DOM"
+            },
+            {
+              "evidence": "HTTP 401",
+              "id": "api_gate_rejects_unauthenticated",
+              "verdict": "pass",
+              "what": "POST /api/deploy WITHOUT the bearer token is refused by the auth gate"
+            },
+            {
+              "evidence": "HTTP 400",
+              "id": "deploy_requires_confirm",
+              "verdict": "pass",
+              "what": "POST /api/deploy without confirm is REFUSED"
+            },
+            {
+              "evidence": "HTTP 404",
+              "id": "deploy_refuses_unknown_credential",
+              "verdict": "pass",
+              "what": "an unknown credential name is REFUSED before wrangler runs"
+            },
+            {
+              "evidence": "HTTP 400",
+              "id": "preview_requires_credential_and_name",
+              "verdict": "pass",
+              "what": "POST /api/preview with an empty body is REFUSED"
+            },
+            {
+              "evidence": "HTTP 400",
+              "id": "delete_requires_confirm",
+              "verdict": "pass",
+              "what": "POST /api/nodes/delete without confirm is REFUSED"
+            },
+            {
+              "evidence": "HTTP 400",
+              "id": "verify_requires_url",
+              "verdict": "pass",
+              "what": "POST /api/verify without a url is REFUSED"
+            },
+            {
+              "evidence": "no temp configs on disk",
+              "id": "temp_config_cleaned_up",
+              "verdict": "pass",
+              "what": "refused deploys leave no .launch-*.toml in the worker dir"
+            },
+            {
+              "evidence": "history entries scanned",
+              "id": "launch_log_carries_no_creds",
+              "verdict": "pass",
+              "what": "data/launch-log.jsonl persists no credential material"
+            },
+            {
+              "evidence": "node/history surfaces carry no api token",
+              "id": "login_url_never_carries_api_token",
+              "verdict": "pass",
+              "what": "a node login url embeds the bootstrap key, never the api token"
+            },
+            {
+              "evidence": "ok=true mode=canned via https://mock-x-api.jmikedupont2.workers.dev",
+              "id": "mock_state_api_answers",
+              "verdict": "pass",
+              "what": "GET /api/mock-x-api/state answers with the worker's live probe"
+            },
+            {
+              "evidence": "worker mode matches",
+              "id": "mock_state_matches_worker",
+              "verdict": "pass",
+              "what": "the dashboard's mode equals the deployed worker's own /health"
+            },
+            {
+              "evidence": "DOM carries https://mock-x-api.jmikedupont2.workers.dev",
+              "id": "mock_card_hydrates_base_url",
+              "verdict": "pass",
+              "what": "the page shows the API-provided worker URL (hydrated, not baked)"
+            },
+            {
+              "evidence": "HTTP 401",
+              "id": "mock_switch_requires_auth",
+              "verdict": "pass",
+              "what": "POST /api/mock-x-api/mode WITHOUT the bearer token is refused"
+            },
+            {
+              "evidence": "HTTP 400",
+              "id": "mock_switch_rejects_bad_mode",
+              "verdict": "pass",
+              "what": "an unknown mode value is refused with 400 (validated before any switch)"
+            },
+            {
+              "evidence": "64ch token, 0 occurrences",
+              "id": "mock_control_token_stays_server_side",
+              "verdict": "pass",
+              "what": "the mock control token is absent from the dashboard API surface and the hydrated DOM"
+            },
+            {
+              "evidence": "no external interfaces",
+              "id": "server_loopback_only",
+              "verdict": "pass",
+              "what": "the dialog is not reachable on any non-loopback interface"
+            }
+          ]
+        },
+        "live_deploy": {
+          "all_passed": false,
+          "checks": [
+            {
+              "evidence": "GUI2PROOF_ALLOW_LIVE_DEPLOY not set \u2014 would mutate the live Cloudflare account",
+              "id": "deploy_succeeds",
+              "verdict": "skipped",
+              "what": "a real wrangler deploy completes"
+            },
+            {
+              "evidence": "no deploy performed",
+              "id": "deployed_worker_verifies",
+              "verdict": "skipped",
+              "what": "the deployed worker answers its verify checks"
+            }
+          ]
+        },
+        "scope": "launch-dialog security invariants (fail-closed mutation guards, credential non-disclosure, loopback binding)"
+      },
+      "last_observability_capture": {
+        "chain_id": "obs-daisy-20261219-3-links-v1",
+        "checks": [
+          {
+            "evidence": "/mnt/data3/dotagents/observability/obs-daisy-20261219-3-links-v1/proof.json",
+            "id": "bundle_exists",
+            "ok": true,
+            "what": "proof bundle exists"
+          },
+          {
+            "evidence": "links=3 expected=3",
+            "id": "chain_three_links",
+            "ok": true,
+            "what": "chain has exactly three captured links"
+          },
+          {
+            "evidence": "verdict=PASS",
+            "id": "bundle_verdict_pass",
+            "ok": true,
+            "what": "builder verdict is PASS"
+          },
+          {
+            "evidence": "complete=True chain=obs-daisy-20261219-3-links-v1 task=2026-12-19-obs-chain-link-1 layers_ok=True",
+            "id": "link1_observability_complete",
+            "ok": true,
+            "what": "2026-12-19-obs-chain-link-1 observability capture complete"
+          },
+          {
+            "evidence": "{\"complete\": true, \"artifact\": \"strace.log\", \"lines\": 19891, \"execve\": 185, \"clone\": 434, \"socket\": 74, \"connect\": 80}",
+            "id": "link1_strace_complete",
+            "ok": true,
+            "what": "2026-12-19-obs-chain-link-1 strace layer complete"
+          },
+          {
+            "evidence": "{\"complete\": true, \"artifact\": \"ebpf.json\", \"program_id\": 241662, \"program_name\": \"on_kprobe\", \"object\": \"/home/mdupont/.local/lib/bpf/zkperf_regs.bpf.o\", \"attached_functions\": \"do_nanosleep,do_epoll_wait,__x64_sys_epoll_wait,__x64_sys_epoll_pwait,__x64_sys_nanosleep,__x64_sys_clock_nanosleep\", \"links_attached\": 6, \"sample_count\": 723}",
+            "id": "link1_ebpf_complete",
+            "ok": true,
+            "what": "2026-12-19-obs-chain-link-1 ebpf layer complete"
+          },
+          {
+            "evidence": "{\"complete\": true, \"perf_artifact\": \"zkperf-perf.txt\", \"regs_artifact\": \"zkperf-regs.jsonl\", \"reg_snapshots\": 4190475, \"cycles\": 79583715415, \"instructions\": 107291634282, \"context_switches\": 2684765, \"page_faults\": 89889, \"branches\": 0, \"branch_misses\": 335472196, \"perf_not_counted\": 0}",
+            "id": "link1_zkperf_complete",
+            "ok": true,
+            "what": "2026-12-19-obs-chain-link-1 zkperf layer complete"
+          },
+          {
+            "evidence": "{\"complete\": true, \"artifact\": \"telemetry.jsonl\", \"samples\": 1156, \"peak_rss_kb\": 440512, \"peak_threads\": 69, \"max_processes\": 15, \"processes_seen\": 18}",
+            "id": "link1_telemetry_complete",
+            "ok": true,
+            "what": "2026-12-19-obs-chain-link-1 telemetry layer complete"
+          },
+          {
+            "evidence": "{\"complete\": true, \"artifact\": \"mitm/flows.jsonl\", \"ca_cert\": \"mitm/ca.crt\", \"tls_flows\": 2, \"hosts\": [\"integrate.api.nvidia.com\"], \"request_previews\": [\"POST /v1/chat/completions HTTP/1.1\", \"POST /v1/chat/completions HTTP/1.1\"], \"proxy_port\": 35173, \"total_flows\": 2}",
+            "id": "link1_mitm_complete",
+            "ok": true,
+            "what": "2026-12-19-obs-chain-link-1 mitm layer complete"
+          },
+          {
+            "evidence": "all present and matching",
+            "id": "link1_artifacts_present",
+            "ok": true,
+            "what": "2026-12-19-obs-chain-link-1 recorded artifacts still match disk"
+          },
+          {
+            "evidence": "complete=True chain=obs-daisy-20261219-3-links-v1 task=2026-12-19-obs-chain-link-2 layers_ok=True",
+            "id": "link2_observability_complete",
+            "ok": true,
+            "what": "2026-12-19-obs-chain-link-2 observability capture complete"
+          },
+          {
+            "evidence": "{\"complete\": true, \"artifact\": \"strace.log\", \"lines\": 6856, \"execve\": 63, \"clone\": 199, \"socket\": 6, \"connect\": 4}",
+            "id": "link2_strace_complete",
+            "ok": true,
+            "what": "2026-12-19-obs-chain-link-2 strace layer complete"
+          },
+          {
+            "evidence": "{\"complete\": true, \"artifact\": \"ebpf.json\", \"program_id\": 241743, \"program_name\": \"on_kprobe\", \"object\": \"/home/mdupont/.local/lib/bpf/zkperf_regs.bpf.o\", \"attached_functions\": \"do_nanosleep,do_epoll_wait,__x64_sys_epoll_wait,__x64_sys_epoll_pwait,__x64_sys_nanosleep,__x64_sys_clock_nanosleep\", \"links_attached\": 6, \"sample_count\": 941}",
+            "id": "link2_ebpf_complete",
+            "ok": true,
+            "what": "2026-12-19-obs-chain-link-2 ebpf layer complete"
+          },
+          {
+            "evidence": "{\"complete\": true, \"perf_artifact\": \"zkperf-perf.txt\", \"regs_artifact\": \"zkperf-regs.jsonl\", \"reg_snapshots\": 2657754, \"cycles\": 29550909628, \"instructions\": 41113376736, \"context_switches\": 702079, \"page_faults\": 55865, \"branches\": 0, \"branch_misses\": 137663588, \"perf_not_counted\": 0}",
+            "id": "link2_zkperf_complete",
+            "ok": true,
+            "what": "2026-12-19-obs-chain-link-2 zkperf layer complete"
+          },
+          {
+            "evidence": "{\"complete\": true, \"artifact\": \"telemetry.jsonl\", \"samples\": 709, \"peak_rss_kb\": 269580, \"peak_threads\": 50, \"max_processes\": 8, \"processes_seen\": 13}",
+            "id": "link2_telemetry_complete",
+            "ok": true,
+            "what": "2026-12-19-obs-chain-link-2 telemetry layer complete"
+          },
+          {
+            "evidence": "{\"complete\": true, \"artifact\": \"mitm/flows.jsonl\", \"ca_cert\": \"mitm/ca.crt\", \"tls_flows\": 4, \"hosts\": [\"integrate.api.nvidia.com\"], \"request_previews\": [\"POST /v1/chat/completions HTTP/1.1\", \"POST /v1/chat/completions HTTP/1.1\", \"POST /v1/chat/completions HTTP/1.1\", \"POST /v1/chat/completions HTTP/1.1\"], \"proxy_port\": 60765, \"total_flows\": 4}",
+            "id": "link2_mitm_complete",
+            "ok": true,
+            "what": "2026-12-19-obs-chain-link-2 mitm layer complete"
+          },
+          {
+            "evidence": "all present and matching",
+            "id": "link2_artifacts_present",
+            "ok": true,
+            "what": "2026-12-19-obs-chain-link-2 recorded artifacts still match disk"
+          },
+          {
+            "evidence": "complete=True chain=obs-daisy-20261219-3-links-v1 task=2026-12-19-obs-chain-link-3 layers_ok=True",
+            "id": "link3_observability_complete",
+            "ok": true,
+            "what": "2026-12-19-obs-chain-link-3 observability capture complete"
+          },
+          {
+            "evidence": "{\"complete\": true, \"artifact\": \"strace.log\", \"lines\": 97, \"execve\": 7, \"clone\": 67, \"socket\": 0, \"connect\": 0}",
+            "id": "link3_strace_complete",
+            "ok": true,
+            "what": "2026-12-19-obs-chain-link-3 strace layer complete"
+          },
+          {
+            "evidence": "{\"complete\": true, \"artifact\": \"ebpf.json\", \"program_id\": 241802, \"program_name\": \"on_kprobe\", \"object\": \"/home/mdupont/.local/lib/bpf/zkperf_regs.bpf.o\", \"attached_functions\": \"do_nanosleep,do_epoll_wait,__x64_sys_epoll_wait,__x64_sys_epoll_pwait,__x64_sys_nanosleep,__x64_sys_clock_nanosleep\", \"links_attached\": 6, \"sample_count\": 541}",
+            "id": "link3_ebpf_complete",
+            "ok": true,
+            "what": "2026-12-19-obs-chain-link-3 ebpf layer complete"
+          },
+          {
+            "evidence": "{\"complete\": true, \"perf_artifact\": \"zkperf-perf.txt\", \"regs_artifact\": \"zkperf-regs.jsonl\", \"reg_snapshots\": 1320446, \"cycles\": 5945311351, \"instructions\": 7085532959, \"context_switches\": 54634, \"page_faults\": 26559, \"branches\": 0, \"branch_misses\": 40664183, \"perf_not_counted\": 0}",
+            "id": "link3_zkperf_complete",
+            "ok": true,
+            "what": "2026-12-19-obs-chain-link-3 zkperf layer complete"
+          },
+          {
+            "evidence": "{\"complete\": true, \"artifact\": \"telemetry.jsonl\", \"samples\": 363, \"peak_rss_kb\": 101512, \"peak_threads\": 20, \"max_processes\": 2, \"processes_seen\": 4}",
+            "id": "link3_telemetry_complete",
+            "ok": true,
+            "what": "2026-12-19-obs-chain-link-3 telemetry layer complete"
+          },
+          {
+            "evidence": "{\"complete\": true, \"artifact\": \"mitm/flows.jsonl\", \"ca_cert\": \"mitm/ca.crt\", \"tls_flows\": 6, \"hosts\": [\"integrate.api.nvidia.com\"], \"request_previews\": [\"POST /v1/chat/completions HTTP/1.1\", \"POST /v1/chat/completions HTTP/1.1\", \"POST /v1/chat/completions HTTP/1.1\", \"POST /v1/chat/completions HTTP/1.1\", \"POST /v1/chat/completions HTTP/1.1\", \"POST /v1/chat/completions HTTP/1.1\"], \"proxy_port\": 54497, \"total_flows\": 6}",
+            "id": "link3_mitm_complete",
+            "ok": true,
+            "what": "2026-12-19-obs-chain-link-3 mitm layer complete"
+          },
+          {
+            "evidence": "all present and matching",
+            "id": "link3_artifacts_present",
+            "ok": true,
+            "what": "2026-12-19-obs-chain-link-3 recorded artifacts still match disk"
+          },
+          {
+            "evidence": "6 blocks: proof/obs/obs-daisy-20261219-3-links-v1/link-1.nt:ok; proof/obs/obs-daisy-20261219-3-links-v1/link-2.nt:ok; proof/obs/obs-daisy-20261219-3-links-v1/link-3.nt:ok; proof/obs/obs-daisy-20261219-3-links-v1/chain.nt:ok; proof/obs/obs-daisy-20261219-3-links-v1/chain.json:ok; proof/query2proof/obs-daisy-20261219-3-links-v1/query.rq:ok",
+            "id": "shmem_blocks_readback",
+            "ok": true,
+            "what": "all shmem proof blocks read back byte-identical"
+          },
+          {
+            "evidence": "proof/obs/obs-daisy-20261219-3-links-v1/chain.nt",
+            "id": "shmem_chain_block",
+            "ok": true,
+            "what": "combined N-Triples block is in the tasks shmem pool"
+          },
+          {
+            "evidence": "block=proof/query2proof/obs-daisy-20261219-3-links-v1/1797705027 cid=015512206ae5240bf6b0972eb773b7256a6505cfeece9206f7b657ebb79350f570e8f064 readback=True err=",
+            "id": "query2proof_stored",
+            "ok": true,
+            "what": "SPARQL answer was stored back as a new shmem block"
+          },
+          {
+            "evidence": "tasks_present=True true_tokens=30 required>=18",
+            "id": "query2proof_rows_complete",
+            "ok": true,
+            "what": "query2proof answer contains all 3 links and all layer=true predicates"
+          }
+        ],
+        "pass": true,
+        "proof": {
+          "artifacts": {
+            "bundle_dir": "/mnt/data3/dotagents/observability/obs-daisy-20261219-3-links-v1",
+            "proof_graph": "/mnt/data3/dotagents/observability/obs-daisy-20261219-3-links-v1/proof_graph.nt",
+            "proof_json": "/mnt/data3/dotagents/observability/obs-daisy-20261219-3-links-v1/proof.json",
+            "query": "/mnt/data3/dotagents/observability/obs-daisy-20261219-3-links-v1/query.rq",
+            "query_result": "/mnt/data3/dotagents/observability/obs-daisy-20261219-3-links-v1/query_result.txt"
+          },
+          "chain_id": "obs-daisy-20261219-3-links-v1",
+          "generated_at": "2026-12-19T13:30:27-0500",
+          "graph": {
+            "bytes": 12188,
+            "path": "/mnt/data3/dotagents/observability/obs-daisy-20261219-3-links-v1/proof_graph.nt",
+            "sha256": "981566c60743bed962731a6c0d5899e9d850bf7715dce05e7e63e4fc1a4ab177",
+            "triples": 117
+          },
+          "layers_required": [
+            "strace",
+            "ebpf",
+            "zkperf",
+            "telemetry",
+            "mitm"
+          ],
+          "links": [
+            {
+              "artifacts": {
+                "chain_complete": {
+                  "exists": true,
+                  "path": "/home/mdupont/dotagents/tasks/2026-12-19-obs-chain-link-1/chain_complete.json",
+                  "sha256": "134d5d4633c0c913e09d1597d804a8af97bc04ce681dbfbc1aba0be8080f46d2",
+                  "size": 356
+                },
+                "ebpf.json": {
+                  "exists": true,
+                  "path": "/home/mdupont/dotagents/tasks/2026-12-19-obs-chain-link-1/observability/ebpf.json",
+                  "sha256": "8442c50cd5a7bb64c0ae932d7c4598dc9f5869ef7ebecf91d60f4cc89a3f2b8f",
+                  "size": 523
+                },
+                "mitm_ca": {
+                  "exists": true,
+                  "path": "/home/mdupont/dotagents/tasks/2026-12-19-obs-chain-link-1/observability/mitm/ca.crt",
+                  "sha256": "39275a8c1b1ad2505783512504b16331c2d0b5b2f3707f8e5fb840db0a4c472a",
+                  "size": 1155
+                },
+                "mitm_flows": {
+                  "exists": true,
+                  "path": "/home/mdupont/dotagents/tasks/2026-12-19-obs-chain-link-1/observability/mitm/flows.jsonl",
+                  "sha256": "99cb660cd0a972c2fe7caac8b74eb13159865986bec5f7c85911be01f45c48cf",
+                  "size": 607
+                },
+                "observability.json": {
+                  "exists": true,
+                  "path": "/home/mdupont/dotagents/tasks/2026-12-19-obs-chain-link-1/observability/observability.json",
+                  "sha256": "a17458b669308a0a4e9fe3bd1f6012970fe720c2058d9cd29e65e2a5517b3864",
+                  "size": 3446
+                },
+                "report": {
+                  "exists": true,
+                  "path": "/home/mdupont/dotagents/tasks/2026-12-19-obs-chain-link-1/REPORT.md",
+                  "sha256": "ee233fd655ef8e18e9f89b0ae29bc81102215d7ac33b9e4a7faf5fb06750fc62",
+                  "size": 527
+                },
+                "spawn_evidence": {
+                  "exists": true,
+                  "path": "/home/mdupont/dotagents/tasks/2026-12-19-obs-chain-link-1/spawn-evidence.json",
+                  "sha256": "13480058eb24843b93b6365df3c5ddf9c180eb15fd2617b0338563b82ab4422e",
+                  "size": 5364
+                },
+                "strace.log": {
+                  "exists": true,
+                  "path": "/home/mdupont/dotagents/tasks/2026-12-19-obs-chain-link-1/observability/strace.log",
+                  "sha256": "fb9e6b2ddcdf14f3f47f52fa121c021552d3e876fd69c30e0b14645e7b853429",
+                  "size": 1816644
+                },
+                "telemetry.jsonl": {
+                  "exists": true,
+                  "path": "/home/mdupont/dotagents/tasks/2026-12-19-obs-chain-link-1/observability/telemetry.jsonl",
+                  "sha256": "a4d6aa8886cfd207f9c3576773f3727b11f794978e3db1602903566a841a2dbc",
+                  "size": 665326
+                },
+                "zkperf-perf.txt": {
+                  "exists": true,
+                  "path": "/home/mdupont/dotagents/tasks/2026-12-19-obs-chain-link-1/observability/zkperf-perf.txt",
+                  "sha256": "9a859ec837263977ec530d331020c15888661a4245e0a0a8cc51df9719459311",
+                  "size": 1166
+                },
+                "zkperf-regs.jsonl": {
+                  "exists": true,
+                  "path": "/home/mdupont/dotagents/tasks/2026-12-19-obs-chain-link-1/observability/zkperf-regs.jsonl",
+                  "sha256": null,
+                  "size": 720097563
+                }
+              },
+              "chain_complete_success": true,
+              "complete": true,
+              "duration_ms": 701097,
+              "exit_code": -15,
+              "index": 1,
+              "layers": {
+                "ebpf": {
+                  "artifact": "ebpf.json",
+                  "attached_functions": "do_nanosleep,do_epoll_wait,__x64_sys_epoll_wait,__x64_sys_epoll_pwait,__x64_sys_nanosleep,__x64_sys_clock_nanosleep",
+                  "complete": true,
+                  "links_attached": 6,
+                  "object": "/home/mdupont/.local/lib/bpf/zkperf_regs.bpf.o",
+                  "program_id": 241662,
+                  "program_name": "on_kprobe",
+                  "sample_count": 723
+                },
+                "mitm": {
+                  "artifact": "mitm/flows.jsonl",
+                  "ca_cert": "mitm/ca.crt",
+                  "complete": true,
+                  "hosts": [
+                    "integrate.api.nvidia.com"
+                  ],
+                  "proxy_port": 35173,
+                  "request_previews": [
+                    "POST /v1/chat/completions HTTP/1.1",
+                    "POST /v1/chat/completions HTTP/1.1"
+                  ],
+                  "tls_flows": 2,
+                  "total_flows": 2
+                },
+                "strace": {
+                  "artifact": "strace.log",
+                  "clone": 434,
+                  "complete": true,
+                  "connect": 80,
+                  "execve": 185,
+                  "lines": 19891,
+                  "socket": 74
+                },
+                "telemetry": {
+                  "artifact": "telemetry.jsonl",
+                  "complete": true,
+                  "max_processes": 15,
+                  "peak_rss_kb": 440512,
+                  "peak_threads": 69,
+                  "processes_seen": 18,
+                  "samples": 1156
+                },
+                "zkperf": {
+                  "branch_misses": 335472196,
+                  "branches": 0,
+                  "complete": true,
+                  "context_switches": 2684765,
+                  "cycles": 79583715415,
+                  "instructions": 107291634282,
+                  "page_faults": 89889,
+                  "perf_artifact": "zkperf-perf.txt",
+                  "perf_not_counted": 0,
+                  "reg_snapshots": 4190475,
+                  "regs_artifact": "zkperf-regs.jsonl"
+                }
+              },
+              "observability_path": "/home/mdupont/dotagents/tasks/2026-12-19-obs-chain-link-1/observability/observability.json",
+              "pi_pid": 3356888,
+              "proof_ok": true,
+              "report_pass": true,
+              "spawn_evidence_success": true,
+              "task": "2026-12-19-obs-chain-link-1",
+              "task_dir": "/home/mdupont/dotagents/tasks/2026-12-19-obs-chain-link-1",
+              "task_runner_pid": 3356824
+            },
+            {
+              "artifacts": {
+                "chain_complete": {
+                  "exists": true,
+                  "path": "/home/mdupont/dotagents/tasks/2026-12-19-obs-chain-link-2/chain_complete.json",
+                  "sha256": "134d5d4633c0c913e09d1597d804a8af97bc04ce681dbfbc1aba0be8080f46d2",
+                  "size": 356
+                },
+                "ebpf.json": {
+                  "exists": true,
+                  "path": "/home/mdupont/dotagents/tasks/2026-12-19-obs-chain-link-2/observability/ebpf.json",
+                  "sha256": "2aa7b469381277d677a58e44b413118e13032332e87cd9b8b2b1416cc426a704",
+                  "size": 523
+                },
+                "mitm_ca": {
+                  "exists": true,
+                  "path": "/home/mdupont/dotagents/tasks/2026-12-19-obs-chain-link-2/observability/mitm/ca.crt",
+                  "sha256": "90c4ebe1f2715dd05b43d96532a4e345e7271a3b7c5995d3407a2703daa4d954",
+                  "size": 1155
+                },
+                "mitm_flows": {
+                  "exists": true,
+                  "path": "/home/mdupont/dotagents/tasks/2026-12-19-obs-chain-link-2/observability/mitm/flows.jsonl",
+                  "sha256": "27da9ae63903214d8d0fbd626224cd3f7cdbac73a79d7adb1db35c2db6f245c6",
+                  "size": 1199
+                },
+                "observability.json": {
+                  "exists": true,
+                  "path": "/home/mdupont/dotagents/tasks/2026-12-19-obs-chain-link-2/observability/observability.json",
+                  "sha256": "e0cc5cfd7a9f6ee48bb9c694847c1714006c5aecc19c271701a3399545b27655",
+                  "size": 3528
+                },
+                "report": {
+                  "exists": true,
+                  "path": "/home/mdupont/dotagents/tasks/2026-12-19-obs-chain-link-2/REPORT.md",
+                  "sha256": "e1ee1fa296ad696e3afa3c4f5cb22ef96d6ed4d0c648fb351a38674eeeae4b5c",
+                  "size": 527
+                },
+                "spawn_evidence": {
+                  "exists": true,
+                  "path": "/home/mdupont/dotagents/tasks/2026-12-19-obs-chain-link-2/spawn-evidence.json",
+                  "sha256": "a409c7ae31277c27de253adcd3e0cd7b1bba4d0a9898b2d37acd2d9bc33be5ad",
+                  "size": 5447
+                },
+                "strace.log": {
+                  "exists": true,
+                  "path": "/home/mdupont/dotagents/tasks/2026-12-19-obs-chain-link-2/observability/strace.log",
+                  "sha256": "f46d19c844369773f82ba26ecbb78c82f5a3a43737709e3aa472deb5457d1c94",
+                  "size": 628276
+                },
+                "telemetry.jsonl": {
+                  "exists": true,
+                  "path": "/home/mdupont/dotagents/tasks/2026-12-19-obs-chain-link-2/observability/telemetry.jsonl",
+                  "sha256": "8d5689901f220afeaab7b15881d118a96284f6a1d5aff001fec71fbb65345de8",
+                  "size": 289461
+                },
+                "zkperf-perf.txt": {
+                  "exists": true,
+                  "path": "/home/mdupont/dotagents/tasks/2026-12-19-obs-chain-link-2/observability/zkperf-perf.txt",
+                  "sha256": "509e6b2f207b2e2a17a7f9432e61ee5d047b73ed2d6c3dc214b43108c4f5cc1a",
+                  "size": 1166
+                },
+                "zkperf-regs.jsonl": {
+                  "exists": true,
+                  "path": "/home/mdupont/dotagents/tasks/2026-12-19-obs-chain-link-2/observability/zkperf-regs.jsonl",
+                  "sha256": null,
+                  "size": 456456497
+                }
+              },
+              "chain_complete_success": true,
+              "complete": true,
+              "duration_ms": 445013,
+              "exit_code": 0,
+              "index": 2,
+              "layers": {
+                "ebpf": {
+                  "artifact": "ebpf.json",
+                  "attached_functions": "do_nanosleep,do_epoll_wait,__x64_sys_epoll_wait,__x64_sys_epoll_pwait,__x64_sys_nanosleep,__x64_sys_clock_nanosleep",
+                  "complete": true,
+                  "links_attached": 6,
+                  "object": "/home/mdupont/.local/lib/bpf/zkperf_regs.bpf.o",
+                  "program_id": 241743,
+                  "program_name": "on_kprobe",
+                  "sample_count": 941
+                },
+                "mitm": {
+                  "artifact": "mitm/flows.jsonl",
+                  "ca_cert": "mitm/ca.crt",
+                  "complete": true,
+                  "hosts": [
+                    "integrate.api.nvidia.com"
+                  ],
+                  "proxy_port": 60765,
+                  "request_previews": [
+                    "POST /v1/chat/completions HTTP/1.1",
+                    "POST /v1/chat/completions HTTP/1.1",
+                    "POST /v1/chat/completions HTTP/1.1",
+                    "POST /v1/chat/completions HTTP/1.1"
+                  ],
+                  "tls_flows": 4,
+                  "total_flows": 4
+                },
+                "strace": {
+                  "artifact": "strace.log",
+                  "clone": 199,
+                  "complete": true,
+                  "connect": 4,
+                  "execve": 63,
+                  "lines": 6856,
+                  "socket": 6
+                },
+                "telemetry": {
+                  "artifact": "telemetry.jsonl",
+                  "complete": true,
+                  "max_processes": 8,
+                  "peak_rss_kb": 269580,
+                  "peak_threads": 50,
+                  "processes_seen": 13,
+                  "samples": 709
+                },
+                "zkperf": {
+                  "branch_misses": 137663588,
+                  "branches": 0,
+                  "complete": true,
+                  "context_switches": 702079,
+                  "cycles": 29550909628,
+                  "instructions": 41113376736,
+                  "page_faults": 55865,
+                  "perf_artifact": "zkperf-perf.txt",
+                  "perf_not_counted": 0,
+                  "reg_snapshots": 2657754,
+                  "regs_artifact": "zkperf-regs.jsonl"
+                }
+              },
+              "observability_path": "/home/mdupont/dotagents/tasks/2026-12-19-obs-chain-link-2/observability/observability.json",
+              "pi_pid": 4132950,
+              "proof_ok": true,
+              "report_pass": true,
+              "spawn_evidence_success": true,
+              "task": "2026-12-19-obs-chain-link-2",
+              "task_dir": "/home/mdupont/dotagents/tasks/2026-12-19-obs-chain-link-2",
+              "task_runner_pid": 566113
+            },
+            {
+              "artifacts": {
+                "chain_complete": {
+                  "exists": true,
+                  "path": "/home/mdupont/dotagents/tasks/2026-12-19-obs-chain-link-3/chain_complete.json",
+                  "sha256": "134d5d4633c0c913e09d1597d804a8af97bc04ce681dbfbc1aba0be8080f46d2",
+                  "size": 356
+                },
+                "ebpf.json": {
+                  "exists": true,
+                  "path": "/home/mdupont/dotagents/tasks/2026-12-19-obs-chain-link-3/observability/ebpf.json",
+                  "sha256": "609e016a5f0af0a8d2089ada36ffe40c34b518ae026d3fecf998e142f5e898e2",
+                  "size": 522
+                },
+                "mitm_ca": {
+                  "exists": true,
+                  "path": "/home/mdupont/dotagents/tasks/2026-12-19-obs-chain-link-3/observability/mitm/ca.crt",
+                  "sha256": "bb388b92c12029a4735d40a3fe4ce662ee4412d103cfcca5307c0d4257b159f8",
+                  "size": 1155
+                },
+                "mitm_flows": {
+                  "exists": true,
+                  "path": "/home/mdupont/dotagents/tasks/2026-12-19-obs-chain-link-3/observability/mitm/flows.jsonl",
+                  "sha256": "1cfc959bd4456570e640fc6285a66927cae7ef8574d15ca113492e783f9b75bb",
+                  "size": 1882
+                },
+                "observability.json": {
+                  "exists": true,
+                  "path": "/home/mdupont/dotagents/tasks/2026-12-19-obs-chain-link-3/observability/observability.json",
+                  "sha256": "50054ec2ed6a383f09b38bb4c028a50c48a5f7409fbf4089661a3828561122b0",
+                  "size": 3607
+                },
+                "report": {
+                  "exists": true,
+                  "path": "/home/mdupont/dotagents/tasks/2026-12-19-obs-chain-link-3/REPORT.md",
+                  "sha256": "f85fd733af5852ff2fce86223c008cc9714b112804d5d5c9b9c0fdf583e7472e",
+                  "size": 312
+                },
+                "spawn_evidence": {
+                  "exists": false,
+                  "path": "/home/mdupont/dotagents/tasks/2026-12-19-obs-chain-link-3/spawn-evidence.json",
+                  "sha256": null,
+                  "size": 0
+                },
+                "strace.log": {
+                  "exists": true,
+                  "path": "/home/mdupont/dotagents/tasks/2026-12-19-obs-chain-link-3/observability/strace.log",
+                  "sha256": "cf3d091296a7f1163c5bfe9dcc24156c729bd48aff52a2ec0d5bb0daef192ff9",
+                  "size": 27428
+                },
+                "telemetry.jsonl": {
+                  "exists": true,
+                  "path": "/home/mdupont/dotagents/tasks/2026-12-19-obs-chain-link-3/observability/telemetry.jsonl",
+                  "sha256": "41cd22a715250fa5be61b4f602e8fe7572065b65073345b3e4dcad0bc6f3a389",
+                  "size": 84669
+                },
+                "zkperf-perf.txt": {
+                  "exists": true,
+                  "path": "/home/mdupont/dotagents/tasks/2026-12-19-obs-chain-link-3/observability/zkperf-perf.txt",
+                  "sha256": "e69bca6ad099af9cac6085c6e3b3b7d9cc27a3b5e54706b30b65eb7a261a5034",
+                  "size": 1165
+                },
+                "zkperf-regs.jsonl": {
+                  "exists": true,
+                  "path": "/home/mdupont/dotagents/tasks/2026-12-19-obs-chain-link-3/observability/zkperf-regs.jsonl",
+                  "sha256": null,
+                  "size": 225155941
+                }
+              },
+              "chain_complete_success": true,
+              "complete": true,
+              "duration_ms": 225219,
+              "exit_code": 0,
+              "index": 3,
+              "layers": {
+                "ebpf": {
+                  "artifact": "ebpf.json",
+                  "attached_functions": "do_nanosleep,do_epoll_wait,__x64_sys_epoll_wait,__x64_sys_epoll_pwait,__x64_sys_nanosleep,__x64_sys_clock_nanosleep",
+                  "complete": true,
+                  "links_attached": 6,
+                  "object": "/home/mdupont/.local/lib/bpf/zkperf_regs.bpf.o",
+                  "program_id": 241802,
+                  "program_name": "on_kprobe",
+                  "sample_count": 541
+                },
+                "mitm": {
+                  "artifact": "mitm/flows.jsonl",
+                  "ca_cert": "mitm/ca.crt",
+                  "complete": true,
+                  "hosts": [
+                    "integrate.api.nvidia.com"
+                  ],
+                  "proxy_port": 54497,
+                  "request_previews": [
+                    "POST /v1/chat/completions HTTP/1.1",
+                    "POST /v1/chat/completions HTTP/1.1",
+                    "POST /v1/chat/completions HTTP/1.1",
+                    "POST /v1/chat/completions HTTP/1.1",
+                    "POST /v1/chat/completions HTTP/1.1",
+                    "POST /v1/chat/completions HTTP/1.1"
+                  ],
+                  "tls_flows": 6,
+                  "total_flows": 6
+                },
+                "strace": {
+                  "artifact": "strace.log",
+                  "clone": 67,
+                  "complete": true,
+                  "connect": 0,
+                  "execve": 7,
+                  "lines": 97,
+                  "socket": 0
+                },
+                "telemetry": {
+                  "artifact": "telemetry.jsonl",
+                  "complete": true,
+                  "max_processes": 2,
+                  "peak_rss_kb": 101512,
+                  "peak_threads": 20,
+                  "processes_seen": 4,
+                  "samples": 363
+                },
+                "zkperf": {
+                  "branch_misses": 40664183,
+                  "branches": 0,
+                  "complete": true,
+                  "context_switches": 54634,
+                  "cycles": 5945311351,
+                  "instructions": 7085532959,
+                  "page_faults": 26559,
+                  "perf_artifact": "zkperf-perf.txt",
+                  "perf_not_counted": 0,
+                  "reg_snapshots": 1320446,
+                  "regs_artifact": "zkperf-regs.jsonl"
+                }
+              },
+              "observability_path": "/home/mdupont/dotagents/tasks/2026-12-19-obs-chain-link-3/observability/observability.json",
+              "pi_pid": 566117,
+              "proof_ok": true,
+              "report_pass": true,
+              "spawn_evidence_success": null,
+              "task": "2026-12-19-obs-chain-link-3",
+              "task_dir": "/home/mdupont/dotagents/tasks/2026-12-19-obs-chain-link-3",
+              "task_runner_pid": null
+            }
+          ],
+          "links_complete": 3,
+          "links_expected": 3,
+          "pass": true,
+          "query": {
+            "path": "/mnt/data3/dotagents/observability/obs-daisy-20261219-3-links-v1/query.rq",
+            "result": "link\ttask\tchain\tstrace\tebpf\tzkperf\ttelemetry\tmitm\n<urn:nt:proof.obs.obs-daisy-20261219-3-links-v1.link-3.nt:urn:task:2026-12-19-obs-chain-link-3>\t\"2026-12-19-obs-chain-link-3\"\t\"obs-daisy-20261219-3-links-v1\"\t\"true\"\t\"true\"\t\"true\"\t\"true\"\t\"true\"\n<urn:nt:proof.obs.obs-daisy-20261219-3-links-v1.link-1.nt:urn:task:2026-12-19-obs-chain-link-1>\t\"2026-12-19-obs-chain-link-1\"\t\"obs-daisy-20261219-3-links-v1\"\t\"true\"\t\"true\"\t\"true\"\t\"true\"\t\"true\"\n<urn:nt:proof.obs.obs-daisy-20261219-3-links-v1.link-2.nt:urn:task:2026-12-19-obs-chain-link-2>\t\"2026-12-19-obs-chain-link-2\"\t\"obs-daisy-20261219-3-links-v1\"\t\"true\"\t\"true\"\t\"true\"\t\"true\"\t\"true\"\n<urn:nt:proof.obs.obs-daisy-20261219-3-links-v1.chain.nt:urn:task:2026-12-19-obs-chain-link-1>\t\"2026-12-19-obs-chain-link-1\"\t\"obs-daisy-20261219-3-links-v1\"\t\"true\"\t\"true\"\t\"true\"\t\"true\"\t\"true\"\n<urn:nt:proof.obs.obs-daisy-20261219-3-links-v1.chain.nt:urn:task:2026-12-19-obs-chain-link-2>\t\"2026-12-19-obs-chain-link-2\"\t\"obs-daisy-20261219-3-links-v1\"\t\"true\"\t\"true\"\t\"true\"\t\"true\"\t\"true\"\n<urn:nt:proof.obs.obs-daisy-20261219-3-links-v1.chain.nt:urn:task:2026-12-19-obs-chain-link-3>\t\"2026-12-19-obs-chain-link-3\"\t\"obs-daisy-20261219-3-links-v1\"\t\"true\"\t\"true\"\t\"true\"\t\"true\"\t\"true\"\n\n",
+            "result_rows_ok": true,
+            "returncode": 0,
+            "stderr_tail": "Loading 4112 blocks into RDF dataset (arrows=false, resonance=false, content=true)...\n  \u2514\u2500 loaded 36 triples from proof/obs/obs-daisy-20261219-3-links-v1/link-3.nt\n  \u2514\u2500 loaded 37 triples from proof/obs/obs-daisy-20261219-3-links-v1/link-1.nt\n  \u2514\u2500 loaded 37 triples from proof/obs/obs-daisy-20261219-3-links-v1/link-2.nt\n  \u2514\u2500 loaded 117 triples from proof/obs/obs-daisy-20261219-3-links-v1/chain.nt\n  \u2514\u2500 GOAP atoms: 0 indexed, 0 quads\nDataset built with 24899 quads.\nStored: 015512206ae5240bf6b0972eb773b7256a6505cfeece9206f7b657ebb79350f570e8f064 \u2192 proof/query2proof/obs-daisy-20261219-3-links-v1/1797705027\n",
+            "text": "PREFIX obs: <http://dasl.org/observability#>\nPREFIX proof: <http://dasl.org/proof#>\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nSELECT ?link ?task ?chain ?strace ?ebpf ?zkperf ?telemetry ?mitm\nWHERE {\n  ?link rdf:type obs:ObservabilityProof .\n  ?link proof:has_completed \"true\" .\n  ?link obs:complete \"true\" .\n  ?link obs:chain_id ?chain .\n  ?link obs:task ?task .\n  ?link obs:strace_complete ?strace .\n  ?link obs:ebpf_complete ?ebpf .\n  ?link obs:zkperf_complete ?zkperf .\n  ?link obs:telemetry_complete ?telemetry .\n  ?link obs:mitm_complete ?mitm .\n}\n",
+            "true_tokens": 30
+          },
+          "query2proof": {
+            "block": {
+              "bytes": 1205,
+              "cid": "015512206ae5240bf6b0972eb773b7256a6505cfeece9206f7b657ebb79350f570e8f064",
+              "content_sha256": "7ec14370a43d843d3ce4cb2abc9abadcc5ce5b9555e6a820a60e464a9b4337bd",
+              "get_error": "",
+              "path": "proof/query2proof/obs-daisy-20261219-3-links-v1/1797705027",
+              "readback_ok": true
+            },
+            "complete": true,
+            "readback_ok": true,
+            "store_as": "proof/query2proof/obs-daisy-20261219-3-links-v1"
+          },
+          "service": "gui2proof-observability-capture",
+          "shmem": {
+            "all_readback_ok": true,
+            "blocks": [
+              {
+                "bytes": 3719,
+                "cid": "01551220f95904fb2db7e16f2c52a9c966566224254c7b9f69662e2cf9cbfcc97e8559e6",
+                "content_sha256": "691dbc0208bc9f89d36aef0e01970d0cfbf740718884a8cc8977f0e796050b13",
+                "description": "observability proof content for 2026-12-19-obs-chain-link-1 (obs-daisy-20261219-3-links-v1)",
+                "get_error": "",
+                "path": "proof/obs/obs-daisy-20261219-3-links-v1/link-1.nt",
+                "put_stderr": "",
+                "put_stdout": "01551220f95904fb2db7e16f2c52a9c966566224254c7b9f69662e2cf9cbfcc97e8559e6",
+                "readback_ok": true,
+                "readback_sha256": "691dbc0208bc9f89d36aef0e01970d0cfbf740718884a8cc8977f0e796050b13"
+              },
+              {
+                "bytes": 3784,
+                "cid": "01551220cfd750c81169fdcac882c3a3a93a1d647f0c2e7e698ed3d0327a161b9e5f532e",
+                "content_sha256": "d0683c2a1e19ceb5ac42e21068f74c73084d6fe728b745dde43e9898395fd48b",
+                "description": "observability proof content for 2026-12-19-obs-chain-link-2 (obs-daisy-20261219-3-links-v1)",
+                "get_error": "",
+                "path": "proof/obs/obs-daisy-20261219-3-links-v1/link-2.nt",
+                "put_stderr": "",
+                "put_stdout": "01551220cfd750c81169fdcac882c3a3a93a1d647f0c2e7e698ed3d0327a161b9e5f532e",
+                "readback_ok": true,
+                "readback_sha256": "d0683c2a1e19ceb5ac42e21068f74c73084d6fe728b745dde43e9898395fd48b"
+              },
+              {
+                "bytes": 3746,
+                "cid": "01551220925b6ef43ded3e358bf6c50d5b75125b58bb4ed764252beec92844ce8bfe5598",
+                "content_sha256": "1e22301aebd0c2619df6de11584b174b53fd9c640030ffe617050c74f40b5f12",
+                "description": "observability proof content for 2026-12-19-obs-chain-link-3 (obs-daisy-20261219-3-links-v1)",
+                "get_error": "",
+                "path": "proof/obs/obs-daisy-20261219-3-links-v1/link-3.nt",
+                "put_stderr": "",
+                "put_stdout": "01551220925b6ef43ded3e358bf6c50d5b75125b58bb4ed764252beec92844ce8bfe5598",
+                "readback_ok": true,
+                "readback_sha256": "1e22301aebd0c2619df6de11584b174b53fd9c640030ffe617050c74f40b5f12"
+              },
+              {
+                "bytes": 12188,
+                "cid": "0155122031aae6fbc0617c42c73aa7636cba7e5260d0be70a84f75d4bdc8d4c2b2396cb3",
+                "content_sha256": "981566c60743bed962731a6c0d5899e9d850bf7715dce05e7e63e4fc1a4ab177",
+                "description": "combined observability proof graph for obs-daisy-20261219-3-links-v1",
+                "get_error": "",
+                "path": "proof/obs/obs-daisy-20261219-3-links-v1/chain.nt",
+                "put_stderr": "",
+                "put_stdout": "0155122031aae6fbc0617c42c73aa7636cba7e5260d0be70a84f75d4bdc8d4c2b2396cb3",
+                "readback_ok": true,
+                "readback_sha256": "981566c60743bed962731a6c0d5899e9d850bf7715dce05e7e63e4fc1a4ab177"
+              },
+              {
+                "bytes": 16427,
+                "cid": "015512201b570ea9329e92107709ef3cc15e35ba035b6e1db8f18bbbf2b8ebc0003a036c",
+                "content_sha256": "dfbdb90aa539ef22bd93eb8ca0b104b5b6a3fc13934c98dc6f0414e09c2c63b7",
+                "description": "observability chain evidence JSON for obs-daisy-20261219-3-links-v1",
+                "get_error": "",
+                "path": "proof/obs/obs-daisy-20261219-3-links-v1/chain.json",
+                "put_stderr": "",
+                "put_stdout": "015512201b570ea9329e92107709ef3cc15e35ba035b6e1db8f18bbbf2b8ebc0003a036c",
+                "readback_ok": true,
+                "readback_sha256": "dfbdb90aa539ef22bd93eb8ca0b104b5b6a3fc13934c98dc6f0414e09c2c63b7"
+              },
+              {
+                "bytes": 569,
+                "cid": "01551220822cdbfb3f4b1c78e70f7d498531a221366f954318e8e3a6d19108164fe760ca",
+                "content_sha256": "0043d419fbb94df034bcc193228a24df0de8a2d7063a2aae39f16b33c8043de2",
+                "description": "SPARQL query2proof query for obs-daisy-20261219-3-links-v1",
+                "get_error": "",
+                "path": "proof/query2proof/obs-daisy-20261219-3-links-v1/query.rq",
+                "put_stderr": "",
+                "put_stdout": "01551220822cdbfb3f4b1c78e70f7d498531a221366f954318e8e3a6d19108164fe760ca",
+                "readback_ok": true,
+                "readback_sha256": "0043d419fbb94df034bcc193228a24df0de8a2d7063a2aae39f16b33c8043de2"
+              }
+            ],
+            "http": "http://127.0.0.1:8154",
+            "pool": "tasks",
+            "socket": "@ipld_car_shmem_tasks"
+          },
+          "verdict": "PASS"
+        },
+        "service": "gui2proof-observability-capture",
+        "summary": {
+          "checks": 28,
+          "failed": 0,
+          "passed": 28
+        },
+        "verdict": "PASS",
+        "verified_at": "2026-12-22T10:41:41-0500"
+      },
+      "last_pastebin_report": null,
+      "last_tile2proof_report": null,
+      "merged": true,
+      "node_receipt": null,
+      "node_repo": "/mnt/data1/time-2026/05-may/07/arb-gui2proof",
+      "targets": [
+        "golive",
+        "tile2proof",
+        "pastebin",
+        "command",
+        "webindex",
+        "panels",
+        "import-accounts",
+        "sweep",
+        "observability-capture"
+      ],
+      "tile": "gui2proof"
+    },
+    "url": "http://127.0.0.1:8404/api/status"
+  },
+  "capture_health": {
+    "ok": true,
+    "status": 200,
+    "json": {
+      "status": "ok",
+      "service": "gui2proof-observability-capture",
+      "chain_id": "obs-daisy-20261219-3-links-v1",
+      "verdict": "PASS",
+      "bundle": "/mnt/data3/dotagents/observability/obs-daisy-20261219-3-links-v1"
+    },
+    "url": "http://127.0.0.1:8412/health"
+  },
+  "capture_proof": {
+    "ok": true,
+    "status": 200,
+    "json": {
+      "service": "gui2proof-observability-capture",
+      "chain_id": "obs-daisy-20261219-3-links-v1",
+      "verified_at": "2026-12-22T10:58:30-0500",
+      "verdict": "PASS",
+      "pass": true,
+      "summary": {
+        "checks": 28,
+        "passed": 28,
+        "failed": 0
+      },
+      "checks": [
+        {
+          "id": "bundle_exists",
+          "what": "proof bundle exists",
+          "ok": true,
+          "evidence": "/mnt/data3/dotagents/observability/obs-daisy-20261219-3-links-v1/proof.json"
+        },
+        {
+          "id": "chain_three_links",
+          "what": "chain has exactly three captured links",
+          "ok": true,
+          "evidence": "links=3 expected=3"
+        },
+        {
+          "id": "bundle_verdict_pass",
+          "what": "builder verdict is PASS",
+          "ok": true,
+          "evidence": "verdict=PASS"
+        },
+        {
+          "id": "link1_observability_complete",
+          "what": "2026-12-19-obs-chain-link-1 observability capture complete",
+          "ok": true,
+          "evidence": "complete=True chain=obs-daisy-20261219-3-links-v1 task=2026-12-19-obs-chain-link-1 layers_ok=True"
+        },
+        {
+          "id": "link1_strace_complete",
+          "what": "2026-12-19-obs-chain-link-1 strace layer complete",
+          "ok": true,
+          "evidence": "{\"complete\": true, \"artifact\": \"strace.log\", \"lines\": 19891, \"execve\": 185, \"clone\": 434, \"socket\": 74, \"connect\": 80}"
+        },
+        {
+          "id": "link1_ebpf_complete",
+          "what": "2026-12-19-obs-chain-link-1 ebpf layer complete",
+          "ok": true,
+          "evidence": "{\"complete\": true, \"artifact\": \"ebpf.json\", \"program_id\": 241662, \"program_name\": \"on_kprobe\", \"object\": \"/home/mdupont/.local/lib/bpf/zkperf_regs.bpf.o\", \"attached_functions\": \"do_nanosleep,do_epoll_wait,__x64_sys_epoll_wait,__x64_sys_epoll_pwait,__x64_sys_nanosleep,__x64_sys_clock_nanosleep\", \"links_attached\": 6, \"sample_count\": 723}"
+        },
+        {
+          "id": "link1_zkperf_complete",
+          "what": "2026-12-19-obs-chain-link-1 zkperf layer complete",
+          "ok": true,
+          "evidence": "{\"complete\": true, \"perf_artifact\": \"zkperf-perf.txt\", \"regs_artifact\": \"zkperf-regs.jsonl\", \"reg_snapshots\": 4190475, \"cycles\": 79583715415, \"instructions\": 107291634282, \"context_switches\": 2684765, \"page_faults\": 89889, \"branches\": 0, \"branch_misses\": 335472196, \"perf_not_counted\": 0}"
+        },
+        {
+          "id": "link1_telemetry_complete",
+          "what": "2026-12-19-obs-chain-link-1 telemetry layer complete",
+          "ok": true,
+          "evidence": "{\"complete\": true, \"artifact\": \"telemetry.jsonl\", \"samples\": 1156, \"peak_rss_kb\": 440512, \"peak_threads\": 69, \"max_processes\": 15, \"processes_seen\": 18}"
+        },
+        {
+          "id": "link1_mitm_complete",
+          "what": "2026-12-19-obs-chain-link-1 mitm layer complete",
+          "ok": true,
+          "evidence": "{\"complete\": true, \"artifact\": \"mitm/flows.jsonl\", \"ca_cert\": \"mitm/ca.crt\", \"tls_flows\": 2, \"hosts\": [\"integrate.api.nvidia.com\"], \"request_previews\": [\"POST /v1/chat/completions HTTP/1.1\", \"POST /v1/chat/completions HTTP/1.1\"], \"proxy_port\": 35173, \"total_flows\": 2}"
+        },
+        {
+          "id": "link1_artifacts_present",
+          "what": "2026-12-19-obs-chain-link-1 recorded artifacts still match disk",
+          "ok": true,
+          "evidence": "all present and matching"
+        },
+        {
+          "id": "link2_observability_complete",
+          "what": "2026-12-19-obs-chain-link-2 observability capture complete",
+          "ok": true,
+          "evidence": "complete=True chain=obs-daisy-20261219-3-links-v1 task=2026-12-19-obs-chain-link-2 layers_ok=True"
+        },
+        {
+          "id": "link2_strace_complete",
+          "what": "2026-12-19-obs-chain-link-2 strace layer complete",
+          "ok": true,
+          "evidence": "{\"complete\": true, \"artifact\": \"strace.log\", \"lines\": 6856, \"execve\": 63, \"clone\": 199, \"socket\": 6, \"connect\": 4}"
+        },
+        {
+          "id": "link2_ebpf_complete",
+          "what": "2026-12-19-obs-chain-link-2 ebpf layer complete",
+          "ok": true,
+          "evidence": "{\"complete\": true, \"artifact\": \"ebpf.json\", \"program_id\": 241743, \"program_name\": \"on_kprobe\", \"object\": \"/home/mdupont/.local/lib/bpf/zkperf_regs.bpf.o\", \"attached_functions\": \"do_nanosleep,do_epoll_wait,__x64_sys_epoll_wait,__x64_sys_epoll_pwait,__x64_sys_nanosleep,__x64_sys_clock_nanosleep\", \"links_attached\": 6, \"sample_count\": 941}"
+        },
+        {
+          "id": "link2_zkperf_complete",
+          "what": "2026-12-19-obs-chain-link-2 zkperf layer complete",
+          "ok": true,
+          "evidence": "{\"complete\": true, \"perf_artifact\": \"zkperf-perf.txt\", \"regs_artifact\": \"zkperf-regs.jsonl\", \"reg_snapshots\": 2657754, \"cycles\": 29550909628, \"instructions\": 41113376736, \"context_switches\": 702079, \"page_faults\": 55865, \"branches\": 0, \"branch_misses\": 137663588, \"perf_not_counted\": 0}"
+        },
+        {
+          "id": "link2_telemetry_complete",
+          "what": "2026-12-19-obs-chain-link-2 telemetry layer complete",
+          "ok": true,
+          "evidence": "{\"complete\": true, \"artifact\": \"telemetry.jsonl\", \"samples\": 709, \"peak_rss_kb\": 269580, \"peak_threads\": 50, \"max_processes\": 8, \"processes_seen\": 13}"
+        },
+        {
+          "id": "link2_mitm_complete",
+          "what": "2026-12-19-obs-chain-link-2 mitm layer complete",
+          "ok": true,
+          "evidence": "{\"complete\": true, \"artifact\": \"mitm/flows.jsonl\", \"ca_cert\": \"mitm/ca.crt\", \"tls_flows\": 4, \"hosts\": [\"integrate.api.nvidia.com\"], \"request_previews\": [\"POST /v1/chat/completions HTTP/1.1\", \"POST /v1/chat/completions HTTP/1.1\", \"POST /v1/chat/completions HTTP/1.1\", \"POST /v1/chat/completions HTTP/1.1\"], \"proxy_port\": 60765, \"total_flows\": 4}"
+        },
+        {
+          "id": "link2_artifacts_present",
+          "what": "2026-12-19-obs-chain-link-2 recorded artifacts still match disk",
+          "ok": true,
+          "evidence": "all present and matching"
+        },
+        {
+          "id": "link3_observability_complete",
+          "what": "2026-12-19-obs-chain-link-3 observability capture complete",
+          "ok": true,
+          "evidence": "complete=True chain=obs-daisy-20261219-3-links-v1 task=2026-12-19-obs-chain-link-3 layers_ok=True"
+        },
+        {
+          "id": "link3_strace_complete",
+          "what": "2026-12-19-obs-chain-link-3 strace layer complete",
+          "ok": true,
+          "evidence": "{\"complete\": true, \"artifact\": \"strace.log\", \"lines\": 97, \"execve\": 7, \"clone\": 67, \"socket\": 0, \"connect\": 0}"
+        },
+        {
+          "id": "link3_ebpf_complete",
+          "what": "2026-12-19-obs-chain-link-3 ebpf layer complete",
+          "ok": true,
+          "evidence": "{\"complete\": true, \"artifact\": \"ebpf.json\", \"program_id\": 241802, \"program_name\": \"on_kprobe\", \"object\": \"/home/mdupont/.local/lib/bpf/zkperf_regs.bpf.o\", \"attached_functions\": \"do_nanosleep,do_epoll_wait,__x64_sys_epoll_wait,__x64_sys_epoll_pwait,__x64_sys_nanosleep,__x64_sys_clock_nanosleep\", \"links_attached\": 6, \"sample_count\": 541}"
+        },
+        {
+          "id": "link3_zkperf_complete",
+          "what": "2026-12-19-obs-chain-link-3 zkperf layer complete",
+          "ok": true,
+          "evidence": "{\"complete\": true, \"perf_artifact\": \"zkperf-perf.txt\", \"regs_artifact\": \"zkperf-regs.jsonl\", \"reg_snapshots\": 1320446, \"cycles\": 5945311351, \"instructions\": 7085532959, \"context_switches\": 54634, \"page_faults\": 26559, \"branches\": 0, \"branch_misses\": 40664183, \"perf_not_counted\": 0}"
+        },
+        {
+          "id": "link3_telemetry_complete",
+          "what": "2026-12-19-obs-chain-link-3 telemetry layer complete",
+          "ok": true,
+          "evidence": "{\"complete\": true, \"artifact\": \"telemetry.jsonl\", \"samples\": 363, \"peak_rss_kb\": 101512, \"peak_threads\": 20, \"max_processes\": 2, \"processes_seen\": 4}"
+        },
+        {
+          "id": "link3_mitm_complete",
+          "what": "2026-12-19-obs-chain-link-3 mitm layer complete",
+          "ok": true,
+          "evidence": "{\"complete\": true, \"artifact\": \"mitm/flows.jsonl\", \"ca_cert\": \"mitm/ca.crt\", \"tls_flows\": 6, \"hosts\": [\"integrate.api.nvidia.com\"], \"request_previews\": [\"POST /v1/chat/completions HTTP/1.1\", \"POST /v1/chat/completions HTTP/1.1\", \"POST /v1/chat/completions HTTP/1.1\", \"POST /v1/chat/completions HTTP/1.1\", \"POST /v1/chat/completions HTTP/1.1\", \"POST /v1/chat/completions HTTP/1.1\"], \"proxy_port\": 54497, \"total_flows\": 6}"
+        },
+        {
+          "id": "link3_artifacts_present",
+          "what": "2026-12-19-obs-chain-link-3 recorded artifacts still match disk",
+          "ok": true,
+          "evidence": "all present and matching"
+        },
+        {
+          "id": "shmem_blocks_readback",
+          "what": "all shmem proof blocks read back byte-identical",
+          "ok": true,
+          "evidence": "6 blocks: proof/obs/obs-daisy-20261219-3-links-v1/link-1.nt:ok; proof/obs/obs-daisy-20261219-3-links-v1/link-2.nt:ok; proof/obs/obs-daisy-20261219-3-links-v1/link-3.nt:ok; proof/obs/obs-daisy-20261219-3-links-v1/chain.nt:ok; proof/obs/obs-daisy-20261219-3-links-v1/chain.json:ok; proof/query2proof/obs-daisy-20261219-3-links-v1/query.rq:ok"
+        },
+        {
+          "id": "shmem_chain_block",
+          "what": "combined N-Triples block is in the tasks shmem pool",
+          "ok": true,
+          "evidence": "proof/obs/obs-daisy-20261219-3-links-v1/chain.nt"
+        },
+        {
+          "id": "query2proof_stored",
+          "what": "SPARQL answer was stored back as a new shmem block",
+          "ok": true,
+          "evidence": "block=proof/query2proof/obs-daisy-20261219-3-links-v1/1797705027 cid=015512206ae5240bf6b0972eb773b7256a6505cfeece9206f7b657ebb79350f570e8f064 readback=True err="
+        },
+        {
+          "id": "query2proof_rows_complete",
+          "what": "query2proof answer contains all 3 links and all layer=true predicates",
+          "ok": true,
+          "evidence": "tasks_present=True true_tokens=30 required>=18"
+        }
+      ],
+      "proof": {
+        "service": "gui2proof-observability-capture",
+        "chain_id": "obs-daisy-20261219-3-links-v1",
+        "generated_at": "2026-12-19T13:30:27-0500",
+        "verdict": "PASS",
+        "pass": true,
+        "links_expected": 3,
+        "links_complete": 3,
+        "layers_required": [
+          "strace",
+          "ebpf",
+          "zkperf",
+          "telemetry",
+          "mitm"
+        ],
+        "links": [
+          {
+            "index": 1,
+            "task": "2026-12-19-obs-chain-link-1",
+            "task_dir": "/home/mdupont/dotagents/tasks/2026-12-19-obs-chain-link-1",
+            "observability_path": "/home/mdupont/dotagents/tasks/2026-12-19-obs-chain-link-1/observability/observability.json",
+            "complete": true,
+            "proof_ok": true,
+            "exit_code": -15,
+            "duration_ms": 701097,
+            "pi_pid": 3356888,
+            "task_runner_pid": 3356824,
+            "layers": {
+              "strace": {
+                "complete": true,
+                "artifact": "strace.log",
+                "lines": 19891,
+                "execve": 185,
+                "clone": 434,
+                "socket": 74,
+                "connect": 80
+              },
+              "ebpf": {
+                "complete": true,
+                "artifact": "ebpf.json",
+                "program_id": 241662,
+                "program_name": "on_kprobe",
+                "object": "/home/mdupont/.local/lib/bpf/zkperf_regs.bpf.o",
+                "attached_functions": "do_nanosleep,do_epoll_wait,__x64_sys_epoll_wait,__x64_sys_epoll_pwait,__x64_sys_nanosleep,__x64_sys_clock_nanosleep",
+                "links_attached": 6,
+                "sample_count": 723
+              },
+              "zkperf": {
+                "complete": true,
+                "perf_artifact": "zkperf-perf.txt",
+                "regs_artifact": "zkperf-regs.jsonl",
+                "reg_snapshots": 4190475,
+                "cycles": 79583715415,
+                "instructions": 107291634282,
+                "context_switches": 2684765,
+                "page_faults": 89889,
+                "branches": 0,
+                "branch_misses": 335472196,
+                "perf_not_counted": 0
+              },
+              "telemetry": {
+                "complete": true,
+                "artifact": "telemetry.jsonl",
+                "samples": 1156,
+                "peak_rss_kb": 440512,
+                "peak_threads": 69,
+                "max_processes": 15,
+                "processes_seen": 18
+              },
+              "mitm": {
+                "complete": true,
+                "artifact": "mitm/flows.jsonl",
+                "ca_cert": "mitm/ca.crt",
+                "tls_flows": 2,
+                "hosts": [
+                  "integrate.api.nvidia.com"
+                ],
+                "request_previews": [
+                  "POST /v1/chat/completions HTTP/1.1",
+                  "POST /v1/chat/completions HTTP/1.1"
+                ],
+                "proxy_port": 35173,
+                "total_flows": 2
+              }
+            },
+            "spawn_evidence_success": true,
+            "chain_complete_success": true,
+            "report_pass": true,
+            "artifacts": {
+              "observability.json": {
+                "path": "/home/mdupont/dotagents/tasks/2026-12-19-obs-chain-link-1/observability/observability.json",
+                "exists": true,
+                "size": 3446,
+                "sha256": "a17458b669308a0a4e9fe3bd1f6012970fe720c2058d9cd29e65e2a5517b3864"
+              },
+              "strace.log": {
+                "path": "/home/mdupont/dotagents/tasks/2026-12-19-obs-chain-link-1/observability/strace.log",
+                "exists": true,
+                "size": 1816644,
+                "sha256": "fb9e6b2ddcdf14f3f47f52fa121c021552d3e876fd69c30e0b14645e7b853429"
+              },
+              "ebpf.json": {
+                "path": "/home/mdupont/dotagents/tasks/2026-12-19-obs-chain-link-1/observability/ebpf.json",
+                "exists": true,
+                "size": 523,
+                "sha256": "8442c50cd5a7bb64c0ae932d7c4598dc9f5869ef7ebecf91d60f4cc89a3f2b8f"
+              },
+              "zkperf-perf.txt": {
+                "path": "/home/mdupont/dotagents/tasks/2026-12-19-obs-chain-link-1/observability/zkperf-perf.txt",
+                "exists": true,
+                "size": 1166,
+                "sha256": "9a859ec837263977ec530d331020c15888661a4245e0a0a8cc51df9719459311"
+              },
+              "zkperf-regs.jsonl": {
+                "path": "/home/mdupont/dotagents/tasks/2026-12-19-obs-chain-link-1/observability/zkperf-regs.jsonl",
+                "exists": true,
+                "size": 720097563,
+                "sha256": null
+              },
+              "telemetry.jsonl": {
+                "path": "/home/mdupont/dotagents/tasks/2026-12-19-obs-chain-link-1/observability/telemetry.jsonl",
+                "exists": true,
+                "size": 665326,
+                "sha256": "a4d6aa8886cfd207f9c3576773f3727b11f794978e3db1602903566a841a2dbc"
+              },
+              "mitm_flows": {
+                "path": "/home/mdupont/dotagents/tasks/2026-12-19-obs-chain-link-1/observability/mitm/flows.jsonl",
+                "exists": true,
+                "size": 607,
+                "sha256": "99cb660cd0a972c2fe7caac8b74eb13159865986bec5f7c85911be01f45c48cf"
+              },
+              "mitm_ca": {
+                "path": "/home/mdupont/dotagents/tasks/2026-12-19-obs-chain-link-1/observability/mitm/ca.crt",
+                "exists": true,
+                "size": 1155,
+                "sha256": "39275a8c1b1ad2505783512504b16331c2d0b5b2f3707f8e5fb840db0a4c472a"
+              },
+              "spawn_evidence": {
+                "path": "/home/mdupont/dotagents/tasks/2026-12-19-obs-chain-link-1/spawn-evidence.json",
+                "exists": true,
+                "size": 5364,
+                "sha256": "13480058eb24843b93b6365df3c5ddf9c180eb15fd2617b0338563b82ab4422e"
+              },
+              "chain_complete": {
+                "path": "/home/mdupont/dotagents/tasks/2026-12-19-obs-chain-link-1/chain_complete.json",
+                "exists": true,
+                "size": 356,
+                "sha256": "134d5d4633c0c913e09d1597d804a8af97bc04ce681dbfbc1aba0be8080f46d2"
+              },
+              "report": {
+                "path": "/home/mdupont/dotagents/tasks/2026-12-19-obs-chain-link-1/REPORT.md",
+                "exists": true,
+                "size": 527,
+                "sha256": "ee233fd655ef8e18e9f89b0ae29bc81102215d7ac33b9e4a7faf5fb06750fc62"
+              }
+            }
+          },
+          {
+            "index": 2,
+            "task": "2026-12-19-obs-chain-link-2",
+            "task_dir": "/home/mdupont/dotagents/tasks/2026-12-19-obs-chain-link-2",
+            "observability_path": "/home/mdupont/dotagents/tasks/2026-12-19-obs-chain-link-2/observability/observability.json",
+            "complete": true,
+            "proof_ok": true,
+            "exit_code": 0,
+            "duration_ms": 445013,
+            "pi_pid": 4132950,
+            "task_runner_pid": 566113,
+            "layers": {
+              "strace": {
+                "complete": true,
+                "artifact": "strace.log",
+                "lines": 6856,
+                "execve": 63,
+                "clone": 199,
+                "socket": 6,
+                "connect": 4
+              },
+              "ebpf": {
+                "complete": true,
+                "artifact": "ebpf.json",
+                "program_id": 241743,
+                "program_name": "on_kprobe",
+                "object": "/home/mdupont/.local/lib/bpf/zkperf_regs.bpf.o",
+                "attached_functions": "do_nanosleep,do_epoll_wait,__x64_sys_epoll_wait,__x64_sys_epoll_pwait,__x64_sys_nanosleep,__x64_sys_clock_nanosleep",
+                "links_attached": 6,
+                "sample_count": 941
+              },
+              "zkperf": {
+                "complete": true,
+                "perf_artifact": "zkperf-perf.txt",
+                "regs_artifact": "zkperf-regs.jsonl",
+                "reg_snapshots": 2657754,
+                "cycles": 29550909628,
+                "instructions": 41113376736,
+                "context_switches": 702079,
+                "page_faults": 55865,
+                "branches": 0,
+                "branch_misses": 137663588,
+                "perf_not_counted": 0
+              },
+              "telemetry": {
+                "complete": true,
+                "artifact": "telemetry.jsonl",
+                "samples": 709,
+                "peak_rss_kb": 269580,
+                "peak_threads": 50,
+                "max_processes": 8,
+                "processes_seen": 13
+              },
+              "mitm": {
+                "complete": true,
+                "artifact": "mitm/flows.jsonl",
+                "ca_cert": "mitm/ca.crt",
+                "tls_flows": 4,
+                "hosts": [
+                  "integrate.api.nvidia.com"
+                ],
+                "request_previews": [
+                  "POST /v1/chat/completions HTTP/1.1",
+                  "POST /v1/chat/completions HTTP/1.1",
+                  "POST /v1/chat/completions HTTP/1.1",
+                  "POST /v1/chat/completions HTTP/1.1"
+                ],
+                "proxy_port": 60765,
+                "total_flows": 4
+              }
+            },
+            "spawn_evidence_success": true,
+            "chain_complete_success": true,
+            "report_pass": true,
+            "artifacts": {
+              "observability.json": {
+                "path": "/home/mdupont/dotagents/tasks/2026-12-19-obs-chain-link-2/observability/observability.json",
+                "exists": true,
+                "size": 3528,
+                "sha256": "e0cc5cfd7a9f6ee48bb9c694847c1714006c5aecc19c271701a3399545b27655"
+              },
+              "strace.log": {
+                "path": "/home/mdupont/dotagents/tasks/2026-12-19-obs-chain-link-2/observability/strace.log",
+                "exists": true,
+                "size": 628276,
+                "sha256": "f46d19c844369773f82ba26ecbb78c82f5a3a43737709e3aa472deb5457d1c94"
+              },
+              "ebpf.json": {
+                "path": "/home/mdupont/dotagents/tasks/2026-12-19-obs-chain-link-2/observability/ebpf.json",
+                "exists": true,
+                "size": 523,
+                "sha256": "2aa7b469381277d677a58e44b413118e13032332e87cd9b8b2b1416cc426a704"
+              },
+              "zkperf-perf.txt": {
+                "path": "/home/mdupont/dotagents/tasks/2026-12-19-obs-chain-link-2/observability/zkperf-perf.txt",
+                "exists": true,
+                "size": 1166,
+                "sha256": "509e6b2f207b2e2a17a7f9432e61ee5d047b73ed2d6c3dc214b43108c4f5cc1a"
+              },
+              "zkperf-regs.jsonl": {
+                "path": "/home/mdupont/dotagents/tasks/2026-12-19-obs-chain-link-2/observability/zkperf-regs.jsonl",
+                "exists": true,
+                "size": 456456497,
+                "sha256": null
+              },
+              "telemetry.jsonl": {
+                "path": "/home/mdupont/dotagents/tasks/2026-12-19-obs-chain-link-2/observability/telemetry.jsonl",
+                "exists": true,
+                "size": 289461,
+                "sha256": "8d5689901f220afeaab7b15881d118a96284f6a1d5aff001fec71fbb65345de8"
+              },
+              "mitm_flows": {
+                "path": "/home/mdupont/dotagents/tasks/2026-12-19-obs-chain-link-2/observability/mitm/flows.jsonl",
+                "exists": true,
+                "size": 1199,
+                "sha256": "27da9ae63903214d8d0fbd626224cd3f7cdbac73a79d7adb1db35c2db6f245c6"
+              },
+              "mitm_ca": {
+                "path": "/home/mdupont/dotagents/tasks/2026-12-19-obs-chain-link-2/observability/mitm/ca.crt",
+                "exists": true,
+                "size": 1155,
+                "sha256": "90c4ebe1f2715dd05b43d96532a4e345e7271a3b7c5995d3407a2703daa4d954"
+              },
+              "spawn_evidence": {
+                "path": "/home/mdupont/dotagents/tasks/2026-12-19-obs-chain-link-2/spawn-evidence.json",
+                "exists": true,
+                "size": 5447,
+                "sha256": "a409c7ae31277c27de253adcd3e0cd7b1bba4d0a9898b2d37acd2d9bc33be5ad"
+              },
+              "chain_complete": {
+                "path": "/home/mdupont/dotagents/tasks/2026-12-19-obs-chain-link-2/chain_complete.json",
+                "exists": true,
+                "size": 356,
+                "sha256": "134d5d4633c0c913e09d1597d804a8af97bc04ce681dbfbc1aba0be8080f46d2"
+              },
+              "report": {
+                "path": "/home/mdupont/dotagents/tasks/2026-12-19-obs-chain-link-2/REPORT.md",
+                "exists": true,
+                "size": 527,
+                "sha256": "e1ee1fa296ad696e3afa3c4f5cb22ef96d6ed4d0c648fb351a38674eeeae4b5c"
+              }
+            }
+          },
+          {
+            "index": 3,
+            "task": "2026-12-19-obs-chain-link-3",
+            "task_dir": "/home/mdupont/dotagents/tasks/2026-12-19-obs-chain-link-3",
+            "observability_path": "/home/mdupont/dotagents/tasks/2026-12-19-obs-chain-link-3/observability/observability.json",
+            "complete": true,
+            "proof_ok": true,
+            "exit_code": 0,
+            "duration_ms": 225219,
+            "pi_pid": 566117,
+            "task_runner_pid": null,
+            "layers": {
+              "strace": {
+                "complete": true,
+                "artifact": "strace.log",
+                "lines": 97,
+                "execve": 7,
+                "clone": 67,
+                "socket": 0,
+                "connect": 0
+              },
+              "ebpf": {
+                "complete": true,
+                "artifact": "ebpf.json",
+                "program_id": 241802,
+                "program_name": "on_kprobe",
+                "object": "/home/mdupont/.local/lib/bpf/zkperf_regs.bpf.o",
+                "attached_functions": "do_nanosleep,do_epoll_wait,__x64_sys_epoll_wait,__x64_sys_epoll_pwait,__x64_sys_nanosleep,__x64_sys_clock_nanosleep",
+                "links_attached": 6,
+                "sample_count": 541
+              },
+              "zkperf": {
+                "complete": true,
+                "perf_artifact": "zkperf-perf.txt",
+                "regs_artifact": "zkperf-regs.jsonl",
+                "reg_snapshots": 1320446,
+                "cycles": 5945311351,
+                "instructions": 7085532959,
+                "context_switches": 54634,
+                "page_faults": 26559,
+                "branches": 0,
+                "branch_misses": 40664183,
+                "perf_not_counted": 0
+              },
+              "telemetry": {
+                "complete": true,
+                "artifact": "telemetry.jsonl",
+                "samples": 363,
+                "peak_rss_kb": 101512,
+                "peak_threads": 20,
+                "max_processes": 2,
+                "processes_seen": 4
+              },
+              "mitm": {
+                "complete": true,
+                "artifact": "mitm/flows.jsonl",
+                "ca_cert": "mitm/ca.crt",
+                "tls_flows": 6,
+                "hosts": [
+                  "integrate.api.nvidia.com"
+                ],
+                "request_previews": [
+                  "POST /v1/chat/completions HTTP/1.1",
+                  "POST /v1/chat/completions HTTP/1.1",
+                  "POST /v1/chat/completions HTTP/1.1",
+                  "POST /v1/chat/completions HTTP/1.1",
+                  "POST /v1/chat/completions HTTP/1.1",
+                  "POST /v1/chat/completions HTTP/1.1"
+                ],
+                "proxy_port": 54497,
+                "total_flows": 6
+              }
+            },
+            "spawn_evidence_success": null,
+            "chain_complete_success": true,
+            "report_pass": true,
+            "artifacts": {
+              "observability.json": {
+                "path": "/home/mdupont/dotagents/tasks/2026-12-19-obs-chain-link-3/observability/observability.json",
+                "exists": true,
+                "size": 3607,
+                "sha256": "50054ec2ed6a383f09b38bb4c028a50c48a5f7409fbf4089661a3828561122b0"
+              },
+              "strace.log": {
+                "path": "/home/mdupont/dotagents/tasks/2026-12-19-obs-chain-link-3/observability/strace.log",
+                "exists": true,
+                "size": 27428,
+                "sha256": "cf3d091296a7f1163c5bfe9dcc24156c729bd48aff52a2ec0d5bb0daef192ff9"
+              },
+              "ebpf.json": {
+                "path": "/home/mdupont/dotagents/tasks/2026-12-19-obs-chain-link-3/observability/ebpf.json",
+                "exists": true,
+                "size": 522,
+                "sha256": "609e016a5f0af0a8d2089ada36ffe40c34b518ae026d3fecf998e142f5e898e2"
+              },
+              "zkperf-perf.txt": {
+                "path": "/home/mdupont/dotagents/tasks/2026-12-19-obs-chain-link-3/observability/zkperf-perf.txt",
+                "exists": true,
+                "size": 1165,
+                "sha256": "e69bca6ad099af9cac6085c6e3b3b7d9cc27a3b5e54706b30b65eb7a261a5034"
+              },
+              "zkperf-regs.jsonl": {
+                "path": "/home/mdupont/dotagents/tasks/2026-12-19-obs-chain-link-3/observability/zkperf-regs.jsonl",
+                "exists": true,
+                "size": 225155941,
+                "sha256": null
+              },
+              "telemetry.jsonl": {
+                "path": "/home/mdupont/dotagents/tasks/2026-12-19-obs-chain-link-3/observability/telemetry.jsonl",
+                "exists": true,
+                "size": 84669,
+                "sha256": "41cd22a715250fa5be61b4f602e8fe7572065b65073345b3e4dcad0bc6f3a389"
+              },
+              "mitm_flows": {
+                "path": "/home/mdupont/dotagents/tasks/2026-12-19-obs-chain-link-3/observability/mitm/flows.jsonl",
+                "exists": true,
+                "size": 1882,
+                "sha256": "1cfc959bd4456570e640fc6285a66927cae7ef8574d15ca113492e783f9b75bb"
+              },
+              "mitm_ca": {
+                "path": "/home/mdupont/dotagents/tasks/2026-12-19-obs-chain-link-3/observability/mitm/ca.crt",
+                "exists": true,
+                "size": 1155,
+                "sha256": "bb388b92c12029a4735d40a3fe4ce662ee4412d103cfcca5307c0d4257b159f8"
+              },
+              "spawn_evidence": {
+                "path": "/home/mdupont/dotagents/tasks/2026-12-19-obs-chain-link-3/spawn-evidence.json",
+                "exists": false,
+                "size": 0,
+                "sha256": null
+              },
+              "chain_complete": {
+                "path": "/home/mdupont/dotagents/tasks/2026-12-19-obs-chain-link-3/chain_complete.json",
+                "exists": true,
+                "size": 356,
+                "sha256": "134d5d4633c0c913e09d1597d804a8af97bc04ce681dbfbc1aba0be8080f46d2"
+              },
+              "report": {
+                "path": "/home/mdupont/dotagents/tasks/2026-12-19-obs-chain-link-3/REPORT.md",
+                "exists": true,
+                "size": 312,
+                "sha256": "f85fd733af5852ff2fce86223c008cc9714b112804d5d5c9b9c0fdf583e7472e"
+              }
+            }
+          }
+        ],
+        "graph": {
+          "path": "/mnt/data3/dotagents/observability/obs-daisy-20261219-3-links-v1/proof_graph.nt",
+          "bytes": 12188,
+          "sha256": "981566c60743bed962731a6c0d5899e9d850bf7715dce05e7e63e4fc1a4ab177",
+          "triples": 117
+        },
+        "query": {
+          "path": "/mnt/data3/dotagents/observability/obs-daisy-20261219-3-links-v1/query.rq",
+          "text": "PREFIX obs: <http://dasl.org/observability#>\nPREFIX proof: <http://dasl.org/proof#>\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nSELECT ?link ?task ?chain ?strace ?ebpf ?zkperf ?telemetry ?mitm\nWHERE {\n  ?link rdf:type obs:ObservabilityProof .\n  ?link proof:has_completed \"true\" .\n  ?link obs:complete \"true\" .\n  ?link obs:chain_id ?chain .\n  ?link obs:task ?task .\n  ?link obs:strace_complete ?strace .\n  ?link obs:ebpf_complete ?ebpf .\n  ?link obs:zkperf_complete ?zkperf .\n  ?link obs:telemetry_complete ?telemetry .\n  ?link obs:mitm_complete ?mitm .\n}\n",
+          "returncode": 0,
+          "stderr_tail": "Loading 4112 blocks into RDF dataset (arrows=false, resonance=false, content=true)...\n  \u2514\u2500 loaded 36 triples from proof/obs/obs-daisy-20261219-3-links-v1/link-3.nt\n  \u2514\u2500 loaded 37 triples from proof/obs/obs-daisy-20261219-3-links-v1/link-1.nt\n  \u2514\u2500 loaded 37 triples from proof/obs/obs-daisy-20261219-3-links-v1/link-2.nt\n  \u2514\u2500 loaded 117 triples from proof/obs/obs-daisy-20261219-3-links-v1/chain.nt\n  \u2514\u2500 GOAP atoms: 0 indexed, 0 quads\nDataset built with 24899 quads.\nStored: 015512206ae5240bf6b0972eb773b7256a6505cfeece9206f7b657ebb79350f570e8f064 \u2192 proof/query2proof/obs-daisy-20261219-3-links-v1/1797705027\n",
+          "result": "link\ttask\tchain\tstrace\tebpf\tzkperf\ttelemetry\tmitm\n<urn:nt:proof.obs.obs-daisy-20261219-3-links-v1.link-3.nt:urn:task:2026-12-19-obs-chain-link-3>\t\"2026-12-19-obs-chain-link-3\"\t\"obs-daisy-20261219-3-links-v1\"\t\"true\"\t\"true\"\t\"true\"\t\"true\"\t\"true\"\n<urn:nt:proof.obs.obs-daisy-20261219-3-links-v1.link-1.nt:urn:task:2026-12-19-obs-chain-link-1>\t\"2026-12-19-obs-chain-link-1\"\t\"obs-daisy-20261219-3-links-v1\"\t\"true\"\t\"true\"\t\"true\"\t\"true\"\t\"true\"\n<urn:nt:proof.obs.obs-daisy-20261219-3-links-v1.link-2.nt:urn:task:2026-12-19-obs-chain-link-2>\t\"2026-12-19-obs-chain-link-2\"\t\"obs-daisy-20261219-3-links-v1\"\t\"true\"\t\"true\"\t\"true\"\t\"true\"\t\"true\"\n<urn:nt:proof.obs.obs-daisy-20261219-3-links-v1.chain.nt:urn:task:2026-12-19-obs-chain-link-1>\t\"2026-12-19-obs-chain-link-1\"\t\"obs-daisy-20261219-3-links-v1\"\t\"true\"\t\"true\"\t\"true\"\t\"true\"\t\"true\"\n<urn:nt:proof.obs.obs-daisy-20261219-3-links-v1.chain.nt:urn:task:2026-12-19-obs-chain-link-2>\t\"2026-12-19-obs-chain-link-2\"\t\"obs-daisy-20261219-3-links-v1\"\t\"true\"\t\"true\"\t\"true\"\t\"true\"\t\"true\"\n<urn:nt:proof.obs.obs-daisy-20261219-3-links-v1.chain.nt:urn:task:2026-12-19-obs-chain-link-3>\t\"2026-12-19-obs-chain-link-3\"\t\"obs-daisy-20261219-3-links-v1\"\t\"true\"\t\"true\"\t\"true\"\t\"true\"\t\"true\"\n\n",
+          "result_rows_ok": true,
+          "true_tokens": 30
+        },
+        "query2proof": {
+          "complete": true,
+          "block": {
+            "path": "proof/query2proof/obs-daisy-20261219-3-links-v1/1797705027",
+            "cid": "015512206ae5240bf6b0972eb773b7256a6505cfeece9206f7b657ebb79350f570e8f064",
+            "readback_ok": true,
+            "content_sha256": "7ec14370a43d843d3ce4cb2abc9abadcc5ce5b9555e6a820a60e464a9b4337bd",
+            "bytes": 1205,
+            "get_error": ""
+          },
+          "store_as": "proof/query2proof/obs-daisy-20261219-3-links-v1",
+          "readback_ok": true
+        },
+        "shmem": {
+          "pool": "tasks",
+          "http": "http://127.0.0.1:8154",
+          "socket": "@ipld_car_shmem_tasks",
+          "blocks": [
+            {
+              "path": "proof/obs/obs-daisy-20261219-3-links-v1/link-1.nt",
+              "description": "observability proof content for 2026-12-19-obs-chain-link-1 (obs-daisy-20261219-3-links-v1)",
+              "cid": "01551220f95904fb2db7e16f2c52a9c966566224254c7b9f69662e2cf9cbfcc97e8559e6",
+              "content_sha256": "691dbc0208bc9f89d36aef0e01970d0cfbf740718884a8cc8977f0e796050b13",
+              "bytes": 3719,
+              "readback_ok": true,
+              "readback_sha256": "691dbc0208bc9f89d36aef0e01970d0cfbf740718884a8cc8977f0e796050b13",
+              "put_stdout": "01551220f95904fb2db7e16f2c52a9c966566224254c7b9f69662e2cf9cbfcc97e8559e6",
+              "put_stderr": "",
+              "get_error": ""
+            },
+            {
+              "path": "proof/obs/obs-daisy-20261219-3-links-v1/link-2.nt",
+              "description": "observability proof content for 2026-12-19-obs-chain-link-2 (obs-daisy-20261219-3-links-v1)",
+              "cid": "01551220cfd750c81169fdcac882c3a3a93a1d647f0c2e7e698ed3d0327a161b9e5f532e",
+              "content_sha256": "d0683c2a1e19ceb5ac42e21068f74c73084d6fe728b745dde43e9898395fd48b",
+              "bytes": 3784,
+              "readback_ok": true,
+              "readback_sha256": "d0683c2a1e19ceb5ac42e21068f74c73084d6fe728b745dde43e9898395fd48b",
+              "put_stdout": "01551220cfd750c81169fdcac882c3a3a93a1d647f0c2e7e698ed3d0327a161b9e5f532e",
+              "put_stderr": "",
+              "get_error": ""
+            },
+            {
+              "path": "proof/obs/obs-daisy-20261219-3-links-v1/link-3.nt",
+              "description": "observability proof content for 2026-12-19-obs-chain-link-3 (obs-daisy-20261219-3-links-v1)",
+              "cid": "01551220925b6ef43ded3e358bf6c50d5b75125b58bb4ed764252beec92844ce8bfe5598",
+              "content_sha256": "1e22301aebd0c2619df6de11584b174b53fd9c640030ffe617050c74f40b5f12",
+              "bytes": 3746,
+              "readback_ok": true,
+              "readback_sha256": "1e22301aebd0c2619df6de11584b174b53fd9c640030ffe617050c74f40b5f12",
+              "put_stdout": "01551220925b6ef43ded3e358bf6c50d5b75125b58bb4ed764252beec92844ce8bfe5598",
+              "put_stderr": "",
+              "get_error": ""
+            },
+            {
+              "path": "proof/obs/obs-daisy-20261219-3-links-v1/chain.nt",
+              "description": "combined observability proof graph for obs-daisy-20261219-3-links-v1",
+              "cid": "0155122031aae6fbc0617c42c73aa7636cba7e5260d0be70a84f75d4bdc8d4c2b2396cb3",
+              "content_sha256": "981566c60743bed962731a6c0d5899e9d850bf7715dce05e7e63e4fc1a4ab177",
+              "bytes": 12188,
+              "readback_ok": true,
+              "readback_sha256": "981566c60743bed962731a6c0d5899e9d850bf7715dce05e7e63e4fc1a4ab177",
+              "put_stdout": "0155122031aae6fbc0617c42c73aa7636cba7e5260d0be70a84f75d4bdc8d4c2b2396cb3",
+              "put_stderr": "",
+              "get_error": ""
+            },
+            {
+              "path": "proof/obs/obs-daisy-20261219-3-links-v1/chain.json",
+              "description": "observability chain evidence JSON for obs-daisy-20261219-3-links-v1",
+              "cid": "015512201b570ea9329e92107709ef3cc15e35ba035b6e1db8f18bbbf2b8ebc0003a036c",
+              "content_sha256": "dfbdb90aa539ef22bd93eb8ca0b104b5b6a3fc13934c98dc6f0414e09c2c63b7",
+              "bytes": 16427,
+              "readback_ok": true,
+              "readback_sha256": "dfbdb90aa539ef22bd93eb8ca0b104b5b6a3fc13934c98dc6f0414e09c2c63b7",
+              "put_stdout": "015512201b570ea9329e92107709ef3cc15e35ba035b6e1db8f18bbbf2b8ebc0003a036c",
+              "put_stderr": "",
+              "get_error": ""
+            },
+            {
+              "path": "proof/query2proof/obs-daisy-20261219-3-links-v1/query.rq",
+              "description": "SPARQL query2proof query for obs-daisy-20261219-3-links-v1",
+              "cid": "01551220822cdbfb3f4b1c78e70f7d498531a221366f954318e8e3a6d19108164fe760ca",
+              "content_sha256": "0043d419fbb94df034bcc193228a24df0de8a2d7063a2aae39f16b33c8043de2",
+              "bytes": 569,
+              "readback_ok": true,
+              "readback_sha256": "0043d419fbb94df034bcc193228a24df0de8a2d7063a2aae39f16b33c8043de2",
+              "put_stdout": "01551220822cdbfb3f4b1c78e70f7d498531a221366f954318e8e3a6d19108164fe760ca",
+              "put_stderr": "",
+              "get_error": ""
+            }
+          ],
+          "all_readback_ok": true
+        },
+        "artifacts": {
+          "bundle_dir": "/mnt/data3/dotagents/observability/obs-daisy-20261219-3-links-v1",
+          "proof_graph": "/mnt/data3/dotagents/observability/obs-daisy-20261219-3-links-v1/proof_graph.nt",
+          "query": "/mnt/data3/dotagents/observability/obs-daisy-20261219-3-links-v1/query.rq",
+          "query_result": "/mnt/data3/dotagents/observability/obs-daisy-20261219-3-links-v1/query_result.txt",
+          "proof_json": "/mnt/data3/dotagents/observability/obs-daisy-20261219-3-links-v1/proof.json"
+        }
+      }
+    },
+    "url": "http://127.0.0.1:8412/api/proof"
+  },
+  "gui2proof_ok": true,
+  "gui2proof_targets": [
+    "golive",
+    "tile2proof",
+    "pastebin",
+    "command",
+    "webindex",
+    "panels",
+    "import-accounts",
+    "sweep",
+    "observability-capture"
+  ],
+  "capture_verdict": "PASS",
+  "capture_checks": 28,
+  "capture_passed": 28,
+  "capture_failed": 0,
+  "capture_chain_id": "obs-daisy-20261219-3-links-v1",
+  "capture_bundle": "/mnt/data3/dotagents/observability/obs-daisy-20261219-3-links-v1"
+}

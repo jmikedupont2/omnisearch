@@ -1,0 +1,27 @@
+{
+  "protocol": "kant-tile/1",
+  "name": "omnisearch-proof",
+  "title": "omnisearch \u00b7 recording proofs",
+  "version": "0.1.0",
+  "description": "Screen recordings of OmniSearch connected to telemetry, eBPF kprobe samples, zkperf register snapshots and perf counters, and gui2proof capture proofs, each with SHA-256 commitments and N-Triples proof graphs. Verify with tools/record_proof.py verify.",
+  "provider": {
+    "kind": "exec",
+    "command": [
+      "/usr/bin/python3",
+      "/home/mdupont/projects/omnisearch/tools/proof_tile.py"
+    ],
+    "timeout_ms": 5000
+  },
+  "a11y": [],
+  "tags": [
+    "search",
+    "omnisearch",
+    "proof",
+    "recording",
+    "telemetry",
+    "ebpf",
+    "zkperf",
+    "gui2proof"
+  ],
+  "source": "~/projects/omnisearch \u2014 tools/record_proof.py"
+}

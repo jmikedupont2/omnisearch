@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recording Proof · demo-omnisearch-20261222</title>
+<style>
+:root{--bg:#0b0f14;--card:#141a24;--line:#283244;--ink:#e6edf7;--dim:#8d9ab5;--acc:#4cc9f0;--ok:#8fe3a8;--bad:#ff8a8a}
+*{box-sizing:border-box} body{margin:0;padding:20px;background:var(--bg);color:var(--ink);font:13px/1.5 ui-monospace,Menlo,monospace}
+h1{color:var(--acc);font-size:20px} h2{color:var(--acc);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:4px}
+table{width:100%;border-collapse:collapse} th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--dim);font-size:11px;text-transform:uppercase} code{color:#cfe9f5;word-break:break-all}
+.ok{color:var(--ok)} .bad{color:var(--bad)} a{color:var(--acc)}
+video{max-width:100%;border:1px solid var(--line);border-radius:6px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0} .chip{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:7px 11px}
+.chip b{display:block;font-size:16px} .chip span{color:var(--dim);font-size:11px}
+</style></head><body>
+<p><a href="../">← all proofs</a></p>
+<h1>Recording Proof · demo-omnisearch-20261222</h1>
+<p>target <code>http://127.0.0.1:8090/omnisearch</code> · commitment <code>sha256:5d5bd9b31422aa2df7545b006ac3351e7ea2060015667aca7665da11a6c91d11</code></p>
+<div class="chips">
+<div class="chip"><b class="ok">PASS</b><span>verdict</span></div>
+<div class="chip"><b>10/10</b><span>checks</span></div>
+<div class="chip"><b>4.0s</b><span>duration</span></div>
+<div class="chip"><b>PASS</b><span>gui2proof capture</span></div>
+</div>
+<h2>screen recording</h2>
+<video controls poster="screen/poster.png" src="screen/recording.mp4"></video>
+<h2>checks</h2>
+<table><thead><tr><th>check</th><th>what</th><th>verdict</th><th>evidence</th></tr></thead><tbody><tr><td><code>screen_recording_exists</code></td><td>screen recording exists and is non-empty</td><td class="ok">PASS</td><td>45951 bytes</td></tr><tr><td><code>screen_recording_duration</code></td><td>screen recording has a positive duration and video stream</td><td class="ok">PASS</td><td>duration=4.00s streams=1 codec=h264</td></tr><tr><td><code>screen_poster_exists</code></td><td>poster frame extracted from the recording</td><td class="ok">PASS</td><td>58980 bytes</td></tr><tr><td><code>telemetry_sampled</code></td><td>telemetry has /proc descendant samples</td><td class="ok">PASS</td><td>samples=19 peak_rss_kb=853220 peak_threads=100</td></tr><tr><td><code>ebpf_attached_and_sampled</code></td><td>eBPF kprobe program attached and recorded samples</td><td class="ok">PASS</td><td>loaded=True links=9 samples=54 program_id=350778</td></tr><tr><td><code>zkperf_register_snapshots</code></td><td>zkperf recorded x86_64 register snapshots</td><td class="ok">PASS</td><td>snapshots=24639 bytes=146634</td></tr><tr><td><code>zkperf_perf_counters</code></td><td>perf recorded hardware counters for the target</td><td class="ok">PASS</td><td>cycles=14270128 instructions=6886463 context_switches=26</td></tr><tr><td><code>gui2proof_reachable</code></td><td>gui2proof-tile health answers up with targets</td><td class="ok">PASS</td><td>ok=True targets=golive,tile2proof,pastebin,command,webindex,panels,import-accounts,sweep,observability-capture</td></tr><tr><td><code>gui2proof_capture_proof_pass</code></td><td>gui2proof observability capture deep proof is PASS</td><td class="ok">PASS</td><td>verdict=PASS checks=28 passed=28 failed=0 chain=obs-daisy-20261219-3-links-v1</td></tr><tr><td><code>proof_graph_linked</code></td><td>N-Triples graph links proof, artifacts, sha256s, and commitment</td><td class="ok">PASS</td><td>graph bytes=7984 artifacts=9</td></tr></tbody></table>
+<h2>artifacts</h2>
+<table><thead><tr><th>artifact</th><th>path</th><th>layer</th><th>bytes</th><th>sha256</th></tr></thead><tbody><tr><td>screen_recording</td><td><a href="screen/recording.mp4">screen/recording.mp4</a></td><td>screen</td><td>45951</td><td><code>38b447ee13924480…</code></td></tr><tr><td>screen_poster</td><td><a href="screen/poster.png">screen/poster.png</a></td><td>screen</td><td>58980</td><td><code>a62b6d1750c04fc8…</code></td></tr><tr><td>screen_target_html</td><td><a href="screen/target.html">screen/target.html</a></td><td>screen</td><td>6050</td><td><code>62099eda1e22a229…</code></td></tr><tr><td>telemetry</td><td><a href="telemetry.jsonl">telemetry.jsonl</a></td><td>telemetry</td><td>12027</td><td><code>9244ff2e47ea65d3…</code></td></tr><tr><td>ebpf</td><td><a href="ebpf.json">ebpf.json</a></td><td>ebpf</td><td>561</td><td><code>c4eae1c0760ea880…</code></td></tr><tr><td>zkperf_regs</td><td><a href="zkperf-regs.jsonl.gz">zkperf-regs.jsonl.gz</a></td><td>zkperf</td><td>146634</td><td><code>db95d659629d43d2…</code></td></tr><tr><td>zkperf_perf</td><td><a href="zkperf-perf.txt">zkperf-perf.txt</a></td><td>zkperf</td><td>1166</td><td><code>5079c7c1c59ee71f…</code></td></tr><tr><td>gui2proof</td><td><a href="gui2proof.json">gui2proof.json</a></td><td>gui2proof</td><td>90762</td><td><code>271787647671eefd…</code></td></tr><tr><td>proof_graph</td><td><a href="proof_graph.nt">proof_graph.nt</a></td><td>proof</td><td>7984</td><td><code>5d06fb43243ab787…</code></td></tr></tbody></table>
+<p><a href="proof.json">proof.json</a> · <a href="proof_graph.nt">proof_graph.nt</a> · <a href="gui2proof.json">gui2proof.json</a></p>
+</body></html>

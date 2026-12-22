@@ -1,0 +1,206 @@
+{
+  "protocol": "kant-proof-recording/1",
+  "session_id": "demo-omnisearch-20261222",
+  "created_at": "2026-12-22T15:58:30Z",
+  "target_url": "http://127.0.0.1:8090/omnisearch",
+  "duration_seconds": 4.0,
+  "screen": {
+    "width": 1280,
+    "height": 800,
+    "fps": 10,
+    "display": ":90"
+  },
+  "target_pid": 2179341,
+  "commitment": "sha256:5d5bd9b31422aa2df7545b006ac3351e7ea2060015667aca7665da11a6c91d11",
+  "verdict": "PASS",
+  "pass": true,
+  "checks": [
+    {
+      "id": "screen_recording_exists",
+      "what": "screen recording exists and is non-empty",
+      "ok": true,
+      "evidence": "45951 bytes"
+    },
+    {
+      "id": "screen_recording_duration",
+      "what": "screen recording has a positive duration and video stream",
+      "ok": true,
+      "evidence": "duration=4.00s streams=1 codec=h264"
+    },
+    {
+      "id": "screen_poster_exists",
+      "what": "poster frame extracted from the recording",
+      "ok": true,
+      "evidence": "58980 bytes"
+    },
+    {
+      "id": "telemetry_sampled",
+      "what": "telemetry has /proc descendant samples",
+      "ok": true,
+      "evidence": "samples=19 peak_rss_kb=853220 peak_threads=100"
+    },
+    {
+      "id": "ebpf_attached_and_sampled",
+      "what": "eBPF kprobe program attached and recorded samples",
+      "ok": true,
+      "evidence": "loaded=True links=9 samples=54 program_id=350778"
+    },
+    {
+      "id": "zkperf_register_snapshots",
+      "what": "zkperf recorded x86_64 register snapshots",
+      "ok": true,
+      "evidence": "snapshots=24639 bytes=146634"
+    },
+    {
+      "id": "zkperf_perf_counters",
+      "what": "perf recorded hardware counters for the target",
+      "ok": true,
+      "evidence": "cycles=14270128 instructions=6886463 context_switches=26"
+    },
+    {
+      "id": "gui2proof_reachable",
+      "what": "gui2proof-tile health answers up with targets",
+      "ok": true,
+      "evidence": "ok=True targets=golive,tile2proof,pastebin,command,webindex,panels,import-accounts,sweep,observability-capture"
+    },
+    {
+      "id": "gui2proof_capture_proof_pass",
+      "what": "gui2proof observability capture deep proof is PASS",
+      "ok": true,
+      "evidence": "verdict=PASS checks=28 passed=28 failed=0 chain=obs-daisy-20261219-3-links-v1"
+    },
+    {
+      "id": "proof_graph_linked",
+      "what": "N-Triples graph links proof, artifacts, sha256s, and commitment",
+      "ok": true,
+      "evidence": "graph bytes=7984 artifacts=9"
+    }
+  ],
+  "summary": {
+    "checks": 10,
+    "passed": 10,
+    "failed": 0
+  },
+  "artifacts": {
+    "screen_recording": {
+      "path": "screen/recording.mp4",
+      "bytes": 45951,
+      "sha256": "38b447ee13924480181124dd689804b249d981cde4cba2cac9092d593df4f71a",
+      "layer": "screen",
+      "exists": true,
+      "mime": "video/mp4",
+      "ffprobe": {
+        "programs": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "width": 1280,
+            "height": 800,
+            "duration": "4.000000",
+            "nb_frames": "40"
+          }
+        ],
+        "format": {
+          "duration": "4.000000",
+          "size": "45951"
+        }
+      }
+    },
+    "screen_poster": {
+      "path": "screen/poster.png",
+      "bytes": 58980,
+      "sha256": "a62b6d1750c04fc8f03f95b544a88db24c89202fa729535ccee943eafab2ea2e",
+      "layer": "screen",
+      "exists": true,
+      "mime": "image/png"
+    },
+    "screen_target_html": {
+      "path": "screen/target.html",
+      "bytes": 6050,
+      "sha256": "62099eda1e22a2297b09eb79e0eb1b4b025a6f4d2256c0327f3663c08032a18b",
+      "layer": "screen",
+      "exists": true,
+      "mime": "text/html",
+      "url": "http://127.0.0.1:8090/omnisearch"
+    },
+    "telemetry": {
+      "path": "telemetry.jsonl",
+      "bytes": 12027,
+      "sha256": "9244ff2e47ea65d378f9a6738542fbe71b2689565145cd03c514640027472f84",
+      "layer": "telemetry",
+      "exists": true,
+      "samples": 19,
+      "peak_rss_kb": 853220,
+      "peak_threads": 100,
+      "max_procs": 9,
+      "pids": [
+        2179338,
+        2179341,
+        2179348,
+        2179349,
+        2179372,
+        2179389,
+        2179402,
+        2179424,
+        2179425
+      ]
+    },
+    "ebpf": {
+      "path": "ebpf.json",
+      "bytes": 561,
+      "sha256": "c4eae1c0760ea8802a8e255f8fd9e36c00025970eeaa48982f9d4dd59b95ea2f",
+      "layer": "ebpf",
+      "exists": true,
+      "sample_count": 54,
+      "links_attached": 9,
+      "program_id": 350778
+    },
+    "zkperf_regs": {
+      "path": "zkperf-regs.jsonl.gz",
+      "bytes": 146634,
+      "sha256": "db95d659629d43d25dcf5f1772b72ccf20c5f55477f99f6fcd28fd58d912f071",
+      "layer": "zkperf",
+      "exists": true,
+      "snapshots": 24639
+    },
+    "zkperf_perf": {
+      "path": "zkperf-perf.txt",
+      "bytes": 1166,
+      "sha256": "5079c7c1c59ee71f07b5c01ebfe70ebd59b79de4083b08b116c9b78def48edb0",
+      "layer": "zkperf",
+      "exists": true,
+      "cycles": 14270128,
+      "instructions": 6886463,
+      "context_switches": 26,
+      "page_faults": 15,
+      "branches": 0,
+      "branch_misses": 60945,
+      "not_counted": 0
+    },
+    "gui2proof": {
+      "path": "gui2proof.json",
+      "bytes": 90762,
+      "sha256": "271787647671eefd32960f22098eb0095f4fef5587941d33b88edff4e016590f",
+      "layer": "gui2proof",
+      "exists": true,
+      "verdict": "PASS",
+      "gui2proof_ok": true,
+      "capture_failed": 0
+    },
+    "proof_graph": {
+      "path": "proof_graph.nt",
+      "bytes": 7984,
+      "sha256": "5d06fb43243ab787192c70d751bc8e7af00f714c4e9ff742db33d9f90b01574c",
+      "layer": "proof",
+      "exists": true
+    }
+  },
+  "gui2proof": {
+    "gui2proof_url": "http://127.0.0.1:8404",
+    "capture_url": "http://127.0.0.1:8412",
+    "gui2proof_ok": true,
+    "capture_verdict": "PASS",
+    "capture_chain_id": "obs-daisy-20261219-3-links-v1",
+    "capture_failed": 0
+  }
+}

@@ -42,6 +42,29 @@ Committed plans are persisted under `KANT_OMNISEARCH_PLAN_DIR` (default
 `/mnt/data3/kant/omnisearch-plans`), which must be writable by the `kant`
 service user.
 
+## Recording proofs
+
+`tools/record_proof.py` records a GUI session and connects the recordings to a
+verifiable proof:
+
+- **screen** — Xvfb + Chromium + `ffmpeg -f x11grab` H.264 recording and poster
+- **telemetry** — `/proc` descendant samples (PIDs, RSS, threads)
+- **eBPF** — `zkperf_regs.bpf.o` kprobe attach and sample count
+- **zkperf** — register snapshots plus `perf stat` hardware counters
+- **gui2proof** — live `gui2proof-tile` health/targets/status and the
+  observability-capture deep proof
+- **proof** — `proof.json` with SHA-256 commitment, `proof_graph.nt`, and an
+  HTML proof page
+
+```sh
+tools/record_proof.py record --url http://127.0.0.1:8090/omnisearch --seconds 5
+tools/record_proof.py verify --bundle proofs/<session-id>
+```
+
+See [`docs/PROOF_RECORDING.md`](docs/PROOF_RECORDING.md). The generated proof
+bundle is exposed as the `omnisearch-proof` tile
+(`deploy/tile-mounts/omnisearch-proof.json`).
+
 ## Example
 
 ```sh
