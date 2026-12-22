@@ -1,3 +1,6 @@
 __pycache__/
 *.pyc
 proofs/*/screen/.chromium-profile/
+iso/bundle/
+iso/result*
+iso/.direnv/
