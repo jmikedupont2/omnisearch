@@ -1,0 +1,20 @@
+{
+  "protocol": "kant-tile/1",
+  "name": "omnisearch",
+  "title": "omnisearch \u00b7 every tile and website, one committed plan",
+  "version": "0.1.0",
+  "description": "Search every mounted tile/website and SPARQL. Sources may implement GET /tile/<name>/api/search?q=; otherwise their HTML pages are rendered, stripped and searched. Every query is planned with per-step costs, committed by sha256, and every result names the step and plan it came from.",
+  "provider": {
+    "kind": "builtin",
+    "route": "/tile/omnisearch"
+  },
+  "a11y": [],
+  "tags": [
+    "search",
+    "omnisearch",
+    "sparql",
+    "query-planner",
+    "tiles"
+  ],
+  "source": "~/projects/pastebin \u2014 src/omnisearch.rs"
+}
