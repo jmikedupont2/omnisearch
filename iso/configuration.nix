@@ -65,6 +65,13 @@ in
     # isoImage.contents live at /iso/opt/omnisearch-os on a NixOS live ISO.
     "d /opt 0755 root root -"
     "L+ /opt/omnisearch-os - - - - /iso/opt/omnisearch-os"
+    # Exec tile mounts and record_proof.py use /usr/bin/python3 and /usr/bin/env.
+    "d /usr 0755 root root -"
+    "d /usr/bin 0755 root root -"
+    "L+ /usr/bin/python3 - - - - ${pkgs.python3}/bin/python3"
+    "L+ /usr/bin/env - - - - ${pkgs.coreutils}/bin/env"
+    "L+ /usr/bin/bash - - - - ${pkgs.bash}/bin/bash"
+    "L+ /usr/bin/sh - - - - ${pkgs.bash}/bin/sh"
     "d /home/mdupont 0755 mdupont mdupont -"
     "d /home/mdupont/projects 0755 mdupont mdupont -"
     "L+ /home/mdupont/projects/omnisearch - - - - ${osRoot}/omnisearch"
@@ -79,6 +86,8 @@ in
     "L+ /home/mdupont/.local/bin/zkperf-regs-record - - - - ${osRoot}/bin/zkperf-regs-record"
     "L+ /home/mdupont/.local/bin/ebpf_monitor - - - - ${osRoot}/bin/ebpf_monitor"
     "L+ /home/mdupont/.local/bin/chromium - - - - ${chromiumPkg}/bin/chromium"
+    # Capture verifier shmem tool is host-only; make it fail closed as an absent executable.
+    "L+ /home/mdupont/.local/bin/letta-ipld-memory - - - - ${pkgs.coreutils}/bin/false"
     "L+ /home/mdupont/.local/lib/bpf/zkperf_regs.bpf.o - - - - ${osRoot}/share/zkperf/zkperf_regs.bpf.o"
     "L+ /mnt/data3/kant - - - - /var/lib/kant"
     "d /var/lib/kant/pastebin-cidrefs 0755 kant kant -"
@@ -88,6 +97,7 @@ in
     "L+ /var/lib/kant/pastebin-cidrefs/tiles/mounts/omnisearch-proof.json - - - - ${osRoot}/mounts/omnisearch-proof.json"
     "L+ /var/lib/kant/pastebin-cidrefs/tiles/mounts/gui2proof.json - - - - ${osRoot}/mounts/gui2proof.json"
     "L+ /var/lib/kant/pastebin-cidrefs/tiles/mounts/terrars.json - - - - ${osRoot}/mounts/terrars.json"
+    "L+ /var/lib/kant/pastebin-cidrefs/tiles/mounts/omnisearch-os.json - - - - ${osRoot}/mounts/omnisearch-os.json"
   ];
 
   environment.systemPackages = [

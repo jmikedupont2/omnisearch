@@ -90,9 +90,84 @@
         install -m 755 ${ebpfMonitor}/bin/ebpf_monitor $out/bin/ebpf_monitor
         install -m 755 ${zkperfRegs}/bin/zkperf-regs-record $out/bin/zkperf-regs-record
       '';
+
+      chromiumStore = builtins.storePath "/nix/store/i3aw8mzwbwwhjf4bk1ilidxkhv4qd30w-chromium-unwrapped-158.0.8127.107";
+      chromiumPath = "${chromiumStore}/libexec/chromium/chromium";
+      chromiumPkg = pkgs.writeShellScriptBin "chromium" ''
+        exec ${chromiumPath} "$@"
+      '';
+
+      entrypoint = pkgs.writeShellScriptBin "omnisearch-entrypoint"
+        (builtins.readFile ./entrypoint.sh);
+
+      dockerRoot = pkgs.buildEnv {
+        name = "omnisearch-docker-root";
+        paths = [
+          runtime
+          entrypoint
+          chromiumPkg
+          pkgs.bash
+          pkgs.coreutils
+          pkgs.findutils
+          pkgs.gnugrep
+          pkgs.gnused
+          pkgs.gawk
+          pkgs.curl
+          pkgs.jq
+          pkgs.gitMinimal
+          pkgs.python3
+          pkgs.procps
+          pkgs.xz
+          pkgs.zlib
+          pkgs.libbpf
+          pkgs.libelf
+          pkgs.perf
+          pkgs.xvfb
+          pkgs.ffmpeg-headless
+          pkgs.cacert
+        ];
+      };
+
+      # The container runs the same stack as the ISO without systemd; the
+      # entrypoint creates compatibility links and supervises the services.
+      dockerImage = pkgs.dockerTools.buildLayeredImage {
+        name = "omnisearch-os";
+        tag = "0.1.0";
+        contents = [ dockerRoot fastTilesDeps ];
+        extraCommands = ''
+          mkdir -p opt usr/bin
+          ln -s ${runtime} opt/omnisearch-os
+          # Mount docs and helper scripts invoke /usr/bin/python3 and
+          # /usr/bin/env; expose the same Nix-built tools via /usr/bin.
+          ln -s /bin/python3 usr/bin/python3
+          ln -s /bin/env usr/bin/env
+          ln -s /bin/bash usr/bin/bash
+          ln -s /bin/sh usr/bin/sh
+        '';
+        config = {
+          Cmd = [ "/bin/omnisearch-entrypoint" ];
+          WorkingDir = "/opt/omnisearch-os";
+          ExposedPorts = {
+            "8090/tcp" = { };
+            "8404/tcp" = { };
+            "8412/tcp" = { };
+            "8870/tcp" = { };
+          };
+          Env = [
+            "PATH=/bin"
+            "SSL_CERT_FILE=${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt"
+          ];
+          Labels = {
+            "org.opencontainers.image.title" = "OmniSearch OS";
+            "org.opencontainers.image.version" = "0.1.0";
+            "org.opencontainers.image.source" = "https://github.com/jmikedupont2/omnisearch";
+            "org.opencontainers.image.description" = "OmniSearch + pastebin + gui2proof + observability + proof recording stack";
+          };
+        };
+      };
     in {
       packages.${system} = {
-        inherit kantPastebin ebpfMonitor zkperfRegs runtime fastTilesDeps;
+        inherit kantPastebin ebpfMonitor zkperfRegs runtime fastTilesDeps dockerImage;
         default = self.nixosConfigurations.omnisearch-os.config.system.build.isoImage;
       };
 

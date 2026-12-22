@@ -45,7 +45,8 @@ DEFAULT_OUT_ROOT = REPO / "proofs"
 DEFAULT_CHROME = "/nix/store/i3aw8mzwbwwhjf4bk1ilidxkhv4qd30w-chromium-unwrapped-158.0.8127.107/libexec/chromium/chromium"
 DEFAULT_BPF_OBJ = "/home/mdupont/.local/lib/bpf/zkperf_regs.bpf.o"
 DEFAULT_ZKPERF_REGS = "/home/mdupont/.local/bin/zkperf-regs-record"
-DEFAULT_EBPF_MONITOR = "/home/mdupont/projects/fast/deploy/observability/ebpf_monitor"
+DEFAULT_EBPF_MONITOR = "/home/mdupont/.local/bin/ebpf_monitor"
+FALLBACK_EBPF_MONITOR = "/home/mdupont/projects/fast/deploy/observability/ebpf_monitor"
 DEFAULT_GUI2PROOF = "http://127.0.0.1:8404"
 DEFAULT_CAPTURE = "http://127.0.0.1:8412"
 
@@ -72,6 +73,13 @@ def sha256_bytes(data: bytes) -> str:
 
 def which(name: str) -> str | None:
     return shutil.which(name)
+
+
+def find_ebpf_monitor(explicit: str | None) -> str | None:
+    for candidate in (explicit, os.environ.get("EBPF_MONITOR"), DEFAULT_EBPF_MONITOR, FALLBACK_EBPF_MONITOR):
+        if candidate and Path(candidate).is_file() and os.access(candidate, os.X_OK):
+            return candidate
+    return None
 
 
 def find_chrome(explicit: str | None) -> str | None:
@@ -445,7 +453,7 @@ def cmd_record(args) -> int:
     monitors: dict[str, subprocess.Popen | None] = {
         "ebpf": None, "zkperf_regs": None, "perf": None,
     }
-    ebpf_monitor = args.ebpf_monitor if Path(args.ebpf_monitor).is_file() else None
+    ebpf_monitor = find_ebpf_monitor(args.ebpf_monitor)
     zkperf_bin = args.zkperf_regs if Path(args.zkperf_regs).is_file() else None
     perf_bin = which("perf")
     if ebpf_monitor and Path(args.bpf_obj).is_file():

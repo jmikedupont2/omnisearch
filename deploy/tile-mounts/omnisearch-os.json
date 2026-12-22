@@ -1,0 +1,26 @@
+{
+  "protocol": "kant-tile/1",
+  "name": "omnisearch-os",
+  "title": "omnisearch-os · bootable ISO control",
+  "version": "0.1.0",
+  "description": "Control tile for the bootable OmniSearch OS NixOS ISO: inspect the image, verify its SHA-256 against the published checksum, download it from the GitHub release, and boot/stop it in QEMU when available. Shows Docker Hub and release links.",
+  "provider": {
+    "kind": "exec",
+    "command": [
+      "/usr/bin/python3",
+      "/home/mdupont/projects/omnisearch/tools/iso_control_tile.py"
+    ],
+    "timeout_ms": 30000
+  },
+  "a11y": [],
+  "tags": [
+    "iso",
+    "nixos",
+    "control",
+    "boot",
+    "qemu",
+    "docker",
+    "release"
+  ],
+  "source": "~/projects/omnisearch — tools/iso_control_tile.py"
+}

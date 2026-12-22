@@ -95,6 +95,7 @@ fi
 # Seed tile mounts with paths valid inside the ISO compatibility tree.
 cp -a "$OMNI/deploy/tile-mounts/omnisearch.json" "$BUNDLE/mounts/"
 cp -a "$OMNI/deploy/tile-mounts/omnisearch-proof.json" "$BUNDLE/mounts/"
+cp -a "$OMNI/deploy/tile-mounts/omnisearch-os.json" "$BUNDLE/mounts/"
 cat > "$BUNDLE/mounts/gui2proof.json" <<'JSON'
 {
   "protocol": "kant-tile/1",

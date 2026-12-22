@@ -74,7 +74,7 @@ sha256sum /mnt/data3/kant/isos/omnisearch-os-0.1.0-x86_64-linux.iso \
 
 - Local durable copy: `/mnt/data3/kant/isos/omnisearch-os-0.1.0-x86_64-linux.iso`
   (1,647,968,256 bytes / 1.6 GiB)
-- SHA-256: `d3cca3cbf76991cd1eba6a838218fff00a74bcc431d1b381950dd8b12817374a`
+- SHA-256: `2322c1428918e443e7340e93dc768eb0deb526564bb2d0b7fd3270be02934b81`
   (`omnisearch-os-0.1.0-x86_64-linux.iso.sha256` beside it)
 - Verified ISO 9660 volume ID `OMNISEARCH_OS`, El Torito BIOS and UEFI boot
   images, and MBR/GPT isohybrid geometry.
@@ -108,8 +108,37 @@ Record a fresh screen+telemetry+eBPF+zkperf+gui2proof proof inside the image:
 `record_proof.py` uses the compatibility paths:
 `/home/mdupont/.local/bin/zkperf-regs-record`,
 `/home/mdupont/.local/lib/bpf/zkperf_regs.bpf.o`,
-`/home/mdupont/projects/fast/deploy/observability/ebpf_monitor`, and
+`/home/mdupont/.local/bin/ebpf_monitor` (falling back to
+`/home/mdupont/projects/fast/deploy/observability/ebpf_monitor`), and
 `/home/mdupont/projects/omnisearch`.
+
+## Docker image
+
+The same runtime is published as a layered Docker image:
+
+```sh
+docker pull h4ckermike/omnisearch-os:0.1.0
+docker run --rm -p 8090:8090 -p 8404:8404 -p 8412:8412 -p 8870:8870 \
+  h4ckermike/omnisearch-os:0.1.0
+```
+
+- Docker Hub: <https://hub.docker.com/r/h4ckermike/omnisearch-os>
+- GitHub Actions builds the image from `iso/flake.nix` (`dockerImage`) and
+  smoke-tests the running container on every push to `main`; when
+  `DOCKERHUB_USERNAME` and `DOCKERHUB_TOKEN` repository secrets are present it
+  logs in and pushes `:0.1.0` and `:latest`.
+- GitHub release `v0.1.0` carries the ISO, the runtime bundle, and checksums.
+- Cloudflare Pages landing page: <https://omnisearch-os.pages.dev/>
+- AWS S3 public mirror:
+  <https://omnisearch-os-767503528736-us-east-1.s3.amazonaws.com/index.html>
+
+## ISO control tile
+
+`tools/iso_control_tile.py` is mounted as the `omnisearch-os` tile (mount file
+`deploy/tile-mounts/omnisearch-os.json`). It shows the ISO status and checksum
+and accepts authenticated `verify`, `inspect`, `boot`, and `stop` POST actions.
+The live tile is at `/tile/omnisearch-os/` on the pastebin. `boot` starts the ISO
+headless in QEMU when `qemu-system-x86_64` is installed.
 
 ## Notes
 

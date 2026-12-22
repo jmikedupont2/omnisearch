@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OmniSearch OS 0.1.0</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 820px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; background: #0e1116; color: #e6edf3; }
+    a { color: #6cb6ff; }
+    code { word-break: break-all; background: #161b22; padding: 0.1rem 0.3rem; border-radius: 4px; }
+    .card { background: #161b22; border: 1px solid #30363d; border-radius: 8px; padding: 1rem 1.25rem; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+  <h1>OmniSearch OS 0.1.0</h1>
+  <p>Bootable NixOS ISO, container image, and proof/observability runtime for OmniSearch, the pastebin tiles, gui2proof, and the recording-to-proof pipeline.</p>
+
+  <div class="card">
+    <h2>Downloads</h2>
+    <ul>
+      <li><a href="https://github.com/jmikedupont2/omnisearch/releases/download/v0.1.0/omnisearch-os-0.1.0-x86_64-linux.iso">ISO &mdash; GitHub release</a></li>
+      <li><a href="https://omnisearch-os-767503528736-us-east-1.s3.amazonaws.com/omnisearch-os-0.1.0-x86_64-linux.iso">ISO &mdash; AWS S3 mirror</a></li>
+      <li><a href="https://github.com/jmikedupont2/omnisearch/releases/download/v0.1.0/omnisearch-os-runtime-0.1.0.tar.gz">Runtime bundle &mdash; GitHub release</a></li>
+      <li><a href="https://omnisearch-os-767503528736-us-east-1.s3.amazonaws.com/omnisearch-os-runtime-0.1.0.tar.gz">Runtime bundle &mdash; AWS S3 mirror</a></li>
+      <li><a href="https://hub.docker.com/r/h4ckermike/omnisearch-os">Docker image &mdash; h4ckermike/omnisearch-os</a></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Run the container</h2>
+    <pre><code>docker run --rm -p 8090:8090 -p 8404:8404 -p 8412:8412 -p 8870:8870 h4ckermike/omnisearch-os:0.1.0</code></pre>
+  </div>
+
+  <div class="card">
+    <h2>Verify checksums</h2>
+    <p>ISO SHA-256: <code>2322c1428918e443e7340e93dc768eb0deb526564bb2d0b7fd3270be02934b81</code></p>
+    <p>Runtime SHA-256: <code>c6494d30ffa6895752f3e4e9d9df012ee61edcc3427628c56a7bdd870ff80688</code></p>
+  </div>
+
+  <p>Also at <a href="https://github.com/jmikedupont2/omnisearch/releases/tag/v0.1.0">GitHub release v0.1.0</a> and the live ISO control tile on the OmniSearch pastebin.</p>
+</body>
+</html>
