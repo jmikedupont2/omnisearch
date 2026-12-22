@@ -1,0 +1,165 @@
+name: Publish OmniSearch OS to Cloudflare Pages and AWS S3
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "deploy/sites/omnisearch-os/**"
+      - ".github/workflows/cloud.yml"
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag whose assets are mirrored to S3"
+        required: false
+        default: "v0.1.0"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cloud-publish-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  AWS_REGION: us-east-1
+  AWS_S3_BUCKET: omnisearch-os-767503528736-us-east-1
+  PAGES_PROJECT: omnisearch-os
+  SITE_DIR: deploy/sites/omnisearch-os
+
+jobs:
+  cloudflare-pages:
+    name: Deploy landing page to Cloudflare Pages
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Require Cloudflare Pages credentials
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          test -n "$CLOUDFLARE_API_TOKEN" || { echo "CLOUDFLARE_API_TOKEN secret is missing" >&2; exit 1; }
+          test -n "$CLOUDFLARE_ACCOUNT_ID" || { echo "CLOUDFLARE_ACCOUNT_ID secret is missing" >&2; exit 1; }
+
+      - name: Upload static site
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          npx --yes wrangler@4 pages deploy "$SITE_DIR" \
+            --project-name "$PAGES_PROJECT" \
+            --branch main \
+            --commit-dirty=true
+
+      - name: Verify the public Pages site
+        run: |
+          curl -fsS --max-time 30 "https://${PAGES_PROJECT}.pages.dev/" -o /tmp/pages.html
+          grep -q "OmniSearch OS" /tmp/pages.html
+          echo "Cloudflare Pages: https://${PAGES_PROJECT}.pages.dev/"
+
+  aws-s3:
+    name: Publish landing page and release mirror to S3
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Require AWS credentials
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+        run: |
+          test -n "$AWS_ACCESS_KEY_ID" || { echo "AWS_ACCESS_KEY_ID secret is missing" >&2; exit 1; }
+          test -n "$AWS_SECRET_ACCESS_KEY" || { echo "AWS_SECRET_ACCESS_KEY secret is missing" >&2; exit 1; }
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Upload landing page
+        run: |
+          aws s3 cp "$SITE_DIR/index.html" "s3://${AWS_S3_BUCKET}/index.html" \
+            --content-type "text/html; charset=utf-8" \
+            --cache-control "no-cache"
+
+      - name: Resolve release tag
+        id: release
+        if: github.event_name == 'release' || github.event_name == 'workflow_dispatch'
+        run: |
+          if [ "${{ github.event_name }}" = "release" ]; then
+            tag="${{ github.event.release.tag_name }}"
+          else
+            tag="${{ inputs.tag }}"
+          fi
+          test -n "$tag" || tag="v0.1.0"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "Mirroring release $tag"
+
+      - name: Download release assets
+        if: steps.release.outputs.tag != ''
+        env:
+          RELEASE_TAG: ${{ steps.release.outputs.tag }}
+        run: |
+          mkdir -p dist
+          gh release download "$RELEASE_TAG" \
+            --repo "${{ github.repository }}" \
+            --dir dist \
+            --clobber
+          ls -lh dist
+
+      - name: Verify release checksums
+        if: steps.release.outputs.tag != ''
+        run: |
+          cd dist
+          for sumfile in *.sha256; do
+            [ -f "$sumfile" ] || continue
+            target="${sumfile%.sha256}"
+            [ -f "$target" ] || { echo "checksum $sumfile names missing file $target" >&2; exit 1; }
+            expected=$(awk 'NR==1 {print $1}' "$sumfile")
+            actual=$(sha256sum "$target" | awk '{print $1}')
+            if [ "$expected" != "$actual" ]; then
+              echo "checksum mismatch for $target: expected $expected, got $actual" >&2
+              exit 1
+            fi
+            echo "checksum ok: $target"
+          done
+
+      - name: Mirror release assets to S3
+        if: steps.release.outputs.tag != ''
+        run: |
+          aws s3 sync dist "s3://${AWS_S3_BUCKET}/" \
+            --exclude index.html \
+            --cache-control "public, max-age=3600"
+
+      - name: Verify S3 mirror
+        run: |
+          index_code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 30 \
+            "https://${AWS_S3_BUCKET}.s3.amazonaws.com/index.html")
+          echo "S3 index.html: HTTP $index_code"
+          [ "$index_code" = "200" ]
+
+          if [ -n "${{ steps.release.outputs.tag }}" ]; then
+            for file in dist/*; do
+              [ -f "$file" ] || continue
+              name=$(basename "$file")
+              if [ "$name" = "index.html" ]; then continue; fi
+              if [ "${name##*.}" = "iso" ]; then
+                code=$(curl -sS -r 0-99 -o /dev/null -w '%{http_code}' --max-time 30 \
+                  "https://${AWS_S3_BUCKET}.s3.amazonaws.com/$name")
+                [ "$code" = "206" ] || { echo "S3 $name: HTTP $code (expected 206)" >&2; exit 1; }
+              else
+                code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 30 \
+                  "https://${AWS_S3_BUCKET}.s3.amazonaws.com/$name")
+                [ "$code" = "200" ] || { echo "S3 $name: HTTP $code (expected 200)" >&2; exit 1; }
+              fi
+              echo "S3 $name: HTTP $code"
+            done
+          fi

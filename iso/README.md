@@ -131,6 +131,11 @@ docker run --rm -p 8090:8090 -p 8404:8404 -p 8412:8412 -p 8870:8870 \
 - Cloudflare Pages landing page: <https://omnisearch-os.pages.dev/>
 - AWS S3 public mirror:
   <https://omnisearch-os-767503528736-us-east-1.s3.amazonaws.com/index.html>
+- `.github/workflows/cloud.yml` publishes the landing page to Cloudflare Pages
+  on site changes, and mirrors release assets plus `index.html` to S3 on release
+  publication or manual `workflow_dispatch` (keeping the same bucket public).
+  It uses repository secrets `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`,
+  `AWS_ACCESS_KEY_ID`, and `AWS_SECRET_ACCESS_KEY`; secrets are never printed.
 
 ## ISO control tile
 
